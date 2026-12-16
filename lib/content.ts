@@ -150,6 +150,13 @@ export const siteContent = {
   },
 
   // Source: https://inamigosfoundation.org.in/causes/* (slugs from user prompt; descriptions pending live-site scrape)
+  causesSection: {
+    label: "Our Causes",
+    heading: "Different causes.",
+    accent: "The same care.",
+    ctaLabel: "Explore cause",
+  },
+
   causes: [
     {
       slug: "sewa",
@@ -194,6 +201,21 @@ export const siteContent = {
       href: "/causes/vikas",
     },
   ] as CauseSummary[],
+
+  // Source: https://inamigosfoundation.org.in/our-story (heading from user prompt; verbatim paragraphs & photo pending live-site scrape)
+  storySection: {
+    label: "Our Story",
+    heading: "Founded in Bilaspur.",
+    accent: "Built to work across India.",
+    lines: [
+      "TODO: Copy exact story paragraph lines from https://inamigosfoundation.org.in and /our-story",
+      "TODO: Verify Bilaspur origin details and national programmes.",
+    ],
+    ctaLabel: "Our story",
+    ctaHref: "/our-story",
+    imageSrc: undefined as string | undefined,
+    imageAlt: "InAmigos Foundation community work in Bilaspur and across India",
+  },
 
   // Source: User-verified credentials & official email
   credentials: [
