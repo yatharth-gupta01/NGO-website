@@ -91,6 +91,9 @@ export interface CauseSummary {
   name: string;
   category: string;
   description: string;
+  fullDescription: string[];
+  imageSrc?: string;
+  imageAlt: string;
   href: string;
 }
 
@@ -213,6 +216,10 @@ export const siteContent = {
       name: "Sewa",
       category: "TODO",
       description: "TODO: Copy exact description from https://inamigosfoundation.org.in/causes/sewa",
+      fullDescription: [
+        "TODO: Copy exact full description paragraphs from https://inamigosfoundation.org.in/causes/sewa.",
+      ],
+      imageAlt: "InAmigos Foundation Sewa initiative",
       href: "/causes/sewa",
     },
     {
@@ -220,6 +227,10 @@ export const siteContent = {
       name: "Bachpanshala",
       category: "TODO",
       description: "TODO: Copy exact description from https://inamigosfoundation.org.in/causes/bachpanshala",
+      fullDescription: [
+        "TODO: Copy exact full description paragraphs from https://inamigosfoundation.org.in/causes/bachpanshala.",
+      ],
+      imageAlt: "InAmigos Foundation BachpanShala initiative",
       href: "/causes/bachpanshala",
     },
     {
@@ -227,6 +238,10 @@ export const siteContent = {
       name: "Jeev",
       category: "TODO",
       description: "TODO: Copy exact description from https://inamigosfoundation.org.in/causes/jeev",
+      fullDescription: [
+        "TODO: Copy exact full description paragraphs from https://inamigosfoundation.org.in/causes/jeev.",
+      ],
+      imageAlt: "InAmigos Foundation Jeev initiative",
       href: "/causes/jeev",
     },
     {
@@ -234,6 +249,10 @@ export const siteContent = {
       name: "Udaan",
       category: "TODO",
       description: "TODO: Copy exact description from https://inamigosfoundation.org.in/causes/udaan",
+      fullDescription: [
+        "TODO: Copy exact full description paragraphs from https://inamigosfoundation.org.in/causes/udaan.",
+      ],
+      imageAlt: "InAmigos Foundation Udaan initiative",
       href: "/causes/udaan",
     },
     {
@@ -241,6 +260,10 @@ export const siteContent = {
       name: "Prakriti",
       category: "TODO",
       description: "TODO: Copy exact description from https://inamigosfoundation.org.in/causes/prakriti",
+      fullDescription: [
+        "TODO: Copy exact full description paragraphs from https://inamigosfoundation.org.in/causes/prakriti.",
+      ],
+      imageAlt: "InAmigos Foundation Prakriti initiative",
       href: "/causes/prakriti",
     },
     {
@@ -248,6 +271,10 @@ export const siteContent = {
       name: "Vikas",
       category: "TODO",
       description: "TODO: Copy exact description from https://inamigosfoundation.org.in/causes/vikas",
+      fullDescription: [
+        "TODO: Copy exact full description paragraphs from https://inamigosfoundation.org.in/causes/vikas.",
+      ],
+      imageAlt: "InAmigos Foundation Vikas initiative",
       href: "/causes/vikas",
     },
   ] as CauseSummary[],
