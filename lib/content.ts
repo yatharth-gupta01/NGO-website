@@ -551,6 +551,45 @@ export const siteContent = {
     },
   ] as MilestoneItem[],
 
+  // Source: https://inamigosfoundation.org.in/volunteer (exact live form fields pending live-site scrape)
+  volunteerPage: {
+    label: "Volunteer",
+    heading: "Join as a",
+    accent: "Volunteer",
+    subtext:
+      "TODO: Copy exact volunteer intro text and verify exact field list from https://inamigosfoundation.org.in/volunteer.",
+    submitLabel: "Submit Volunteer Application",
+    successTitle: "Application Received",
+    successMessage:
+      "Thank you for volunteering with InAmigos Foundation. Our team will reach out shortly.",
+  },
+
+  // Source: https://inamigosfoundation.org.in/internships (exact live form fields pending live-site scrape)
+  internshipsPage: {
+    label: "Internships",
+    heading: "Apply for an",
+    accent: "Internship",
+    subtext:
+      "TODO: Copy exact internship intro text and verify exact field list from https://inamigosfoundation.org.in/internships.",
+    submitLabel: "Submit Internship Application",
+    successTitle: "Application Received",
+    successMessage:
+      "Thank you for applying for an internship with InAmigos Foundation.",
+  },
+
+  // Source: https://inamigosfoundation.org.in/contact (exact live form fields pending live-site scrape)
+  contactPage: {
+    label: "Contact Us",
+    heading: "Let's start a",
+    accent: "conversation.",
+    subtext:
+      "TODO: Copy exact contact page copy and verify address/phone from https://inamigosfoundation.org.in/contact.",
+    submitLabel: "Send Message",
+    successTitle: "Message Sent",
+    successMessage:
+      "Thank you for reaching out to InAmigos Foundation. We will reply at our earliest.",
+  },
+
   // Source: User-verified credentials & official email
   credentials: [
     "Section 8",
