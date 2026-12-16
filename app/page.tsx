@@ -4,6 +4,10 @@ import { CausesGrid } from "@/components/sections/CausesGrid";
 import { StorySection } from "@/components/sections/StorySection";
 import { PurposeStats } from "@/components/sections/PurposeStats";
 import { JoinBanner } from "@/components/sections/JoinBanner";
+import { EventsSection } from "@/components/sections/EventsSection";
+import { StoriesCarousel } from "@/components/sections/StoriesCarousel";
+import { GallerySection } from "@/components/sections/GallerySection";
+import { ContactSection } from "@/components/sections/ContactSection";
 
 export default function HomePage() {
   return (
@@ -14,6 +18,10 @@ export default function HomePage() {
       <StorySection />
       <PurposeStats />
       <JoinBanner />
+      <EventsSection />
+      <StoriesCarousel />
+      <GallerySection />
+      <ContactSection />
     </>
   );
 }

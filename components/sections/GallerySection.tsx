@@ -1,0 +1,182 @@
+"use client";
+
+import { useMemo, useRef, useState } from "react";
+import Image from "next/image";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { siteContent } from "@/lib/content";
+
+gsap.registerPlugin(ScrollTrigger);
+
+export function GallerySection() {
+  const { gallerySection, gallery } = siteContent;
+  const tags = useMemo(
+    () => [gallerySection.allTag, ...Array.from(new Set(gallery.map((g) => g.tag)))],
+    [gallery, gallerySection.allTag]
+  );
+
+  const [selectedTag, setSelectedTag] = useState<string>(gallerySection.allTag);
+  const sectionRef = useRef<HTMLElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const dragState = useRef<{ active: boolean; startX: number; currentX: number }>({
+    active: false,
+    startX: 0,
+    currentX: 0,
+  });
+
+  const filteredItems = useMemo(
+    () =>
+      selectedTag === gallerySection.allTag
+        ? gallery
+        : gallery.filter((item) => item.tag === selectedTag),
+    [gallery, gallerySection.allTag, selectedTag]
+  );
+
+  // Desktop (>= 768px): pinned horizontal scroll via GSAP ScrollTrigger
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+
+      mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
+        const track = trackRef.current;
+        const section = sectionRef.current;
+        if (!track || !section) return;
+
+        const getDistance = () =>
+          Math.max(0, track.scrollWidth - track.parentElement!.clientWidth);
+
+        if (getDistance() <= 0) return;
+
+        gsap.to(track, {
+          x: () => -getDistance(),
+          ease: "none",
+          scrollTrigger: {
+            trigger: section,
+            start: "top top",
+            end: () => `+=${getDistance() + 240}`,
+            pin: true,
+            scrub: 0.7,
+            invalidateOnRefresh: true,
+          },
+        });
+      });
+    },
+    { scope: sectionRef, dependencies: [selectedTag] }
+  );
+
+  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    const track = trackRef.current;
+    if (!track) return;
+    dragState.current = {
+      active: true,
+      startX: e.clientX - dragState.current.currentX,
+      currentX: dragState.current.currentX,
+    };
+  };
+
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragState.current.active || !trackRef.current) return;
+    const raw = e.clientX - dragState.current.startX;
+    const maxDrag = Math.max(
+      0,
+      trackRef.current.scrollWidth - (trackRef.current.parentElement?.clientWidth ?? 0)
+    );
+    const clamped = Math.max(-maxDrag, Math.min(0, raw));
+    dragState.current.currentX = clamped;
+    gsap.set(trackRef.current, { x: clamped });
+  };
+
+  const onPointerUp = () => {
+    dragState.current.active = false;
+  };
+
+  return (
+    <section
+      ref={sectionRef}
+      aria-label={gallerySection.label}
+      className="relative py-20 md:py-24 bg-brand-mint-wash/45 overflow-hidden"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <SectionHeading
+            label={gallerySection.label}
+            heading={gallerySection.heading}
+            accent={gallerySection.accent}
+          />
+
+          {/* Filter Tags */}
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter gallery by cause">
+            {tags.map((tag) => {
+              const active = tag === selectedTag;
+              return (
+                <button
+                  key={tag}
+                  type="button"
+                  onClick={() => {
+                    dragState.current.currentX = 0;
+                    if (trackRef.current) gsap.set(trackRef.current, { x: 0 });
+                    setSelectedTag(tag);
+                  }}
+                  aria-pressed={active}
+                  className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
+                    active
+                      ? "bg-brand-ink-primary text-white"
+                      : "border border-brand-border-subtle bg-white text-brand-ink-body hover:border-brand-border-mint"
+                  }`}
+                >
+                  {tag}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Horizontal Track (drag + desktop scroll-pin; simple snap scroll on mobile) */}
+        <div className="mt-10 overflow-x-auto md:overflow-hidden cursor-grab active:cursor-grabbing select-none">
+          <div
+            ref={trackRef}
+            onPointerDown={onPointerDown}
+            onPointerMove={onPointerMove}
+            onPointerUp={onPointerUp}
+            onPointerLeave={onPointerUp}
+            className="flex gap-6 snap-x snap-mandatory md:snap-none will-change-transform"
+          >
+            {filteredItems.map((item) => (
+              <figure
+                key={item.id}
+                className="snap-start shrink-0 w-[82vw] sm:w-[360px] md:w-[400px] rounded-card border border-brand-border-subtle bg-brand-base p-3 shadow-card"
+              >
+                <div className="relative aspect-[4/3] overflow-hidden rounded-btn bg-brand-sage-tint">
+                  {item.imageSrc ? (
+                    <Image
+                      src={item.imageSrc}
+                      alt={item.imageAlt}
+                      fill
+                      sizes="(max-width: 768px) 82vw, 400px"
+                      className="object-cover pointer-events-none"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center p-6 text-center text-xs text-brand-ink-muted">
+                      {item.imageAlt}
+                    </div>
+                  )}
+                </div>
+
+                <figcaption className="mt-3 px-1 flex items-center justify-between gap-2">
+                  <span className="text-sm font-medium text-brand-ink-primary truncate">
+                    {item.caption}
+                  </span>
+                  <span className="shrink-0 rounded-full bg-brand-mint-wash px-2.5 py-0.5 text-[11px] font-semibold text-brand-forest">
+                    {item.tag}
+                  </span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

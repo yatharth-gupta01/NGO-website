@@ -51,6 +51,35 @@ export interface DonateStep {
   description: string;
 }
 
+export interface EventItem {
+  slug: string;
+  title: string;
+  isoDate: string;
+  displayDate: string;
+  place: string;
+  description: string;
+  imageSrc?: string;
+  imageAlt: string;
+}
+
+export interface BlogPostItem {
+  slug: string;
+  title: string;
+  category: string;
+  publishedAt: string;
+  excerpt: string;
+  imageSrc?: string;
+  imageAlt: string;
+}
+
+export interface GalleryItem {
+  id: string;
+  tag: string;
+  caption: string;
+  imageSrc?: string;
+  imageAlt: string;
+}
+
 export interface CauseSummary {
   slug: "sewa" | "bachpanshala" | "jeev" | "udaan" | "prakriti" | "vikas";
   name: string;
@@ -292,6 +321,118 @@ export const siteContent = {
         description: "Receive your 80G tax-exempt donation receipt.",
       },
     ] as DonateStep[],
+  },
+
+  // Source: https://inamigosfoundation.org.in/events (exact events pending live-site scrape)
+  eventsSection: {
+    label: "Events",
+    heading: "Ground",
+    accent: "Initiatives",
+    viewAllLabel: "All events",
+    viewAllHref: "/events",
+  },
+  events: [
+    {
+      slug: "community-outreach-drive",
+      title: "TODO: Event Title from /events",
+      isoDate: "2026-01-15",
+      displayDate: "TODO: Date",
+      place: "TODO: Location",
+      description: "TODO: Copy exact event description from https://inamigosfoundation.org.in/events.",
+      imageAlt: "InAmigos Foundation community event",
+    },
+    {
+      slug: "youth-skill-workshop",
+      title: "TODO: Event Title from /events",
+      isoDate: "2027-02-20",
+      displayDate: "TODO: Date",
+      place: "TODO: Location",
+      description: "TODO: Copy exact event description from https://inamigosfoundation.org.in/events.",
+      imageAlt: "InAmigos Foundation youth workshop",
+    },
+  ] as EventItem[],
+
+  // Source: https://inamigosfoundation.org.in/blog (exact blog posts pending live-site scrape)
+  storiesCarousel: {
+    label: "Stories",
+    heading: "Voices from",
+    accent: "the Field",
+    readMoreLabel: "Read story",
+  },
+  blogPosts: [
+    {
+      slug: "story-01",
+      title: "TODO: Blog Post 1 Title from /blog",
+      category: "Impact",
+      publishedAt: "TODO: Date",
+      excerpt: "TODO: Copy exact excerpt from https://inamigosfoundation.org.in/blog.",
+      imageAlt: "InAmigos Foundation field story 1",
+    },
+    {
+      slug: "story-02",
+      title: "TODO: Blog Post 2 Title from /blog",
+      category: "Community",
+      publishedAt: "TODO: Date",
+      excerpt: "TODO: Copy exact excerpt from https://inamigosfoundation.org.in/blog.",
+      imageAlt: "InAmigos Foundation field story 2",
+    },
+    {
+      slug: "story-03",
+      title: "TODO: Blog Post 3 Title from /blog",
+      category: "Education",
+      publishedAt: "TODO: Date",
+      excerpt: "TODO: Copy exact excerpt from https://inamigosfoundation.org.in/blog.",
+      imageAlt: "InAmigos Foundation field story 3",
+    },
+  ] as BlogPostItem[],
+
+  // Source: https://inamigosfoundation.org.in/gallery (foundation's own photos only; Unsplash excluded)
+  gallerySection: {
+    label: "Gallery",
+    heading: "Moments of",
+    accent: "Impact",
+    allTag: "All",
+  },
+  gallery: [
+    {
+      id: "gal-sewa",
+      tag: "Sewa",
+      caption: "TODO: Authentic InAmigos Sewa photo caption",
+      imageAlt: "InAmigos Foundation Sewa outreach photo",
+    },
+    {
+      id: "gal-bachpanshala",
+      tag: "BachpanShala",
+      caption: "TODO: Authentic InAmigos BachpanShala photo caption",
+      imageAlt: "InAmigos Foundation BachpanShala learning session",
+    },
+    {
+      id: "gal-jeev",
+      tag: "Jeev",
+      caption: "TODO: Authentic InAmigos Jeev photo caption",
+      imageAlt: "InAmigos Foundation Jeev animal welfare drive",
+    },
+    {
+      id: "gal-prakriti",
+      tag: "Prakriti",
+      caption: "TODO: Authentic InAmigos Prakriti photo caption",
+      imageAlt: "InAmigos Foundation Prakriti plantation drive",
+    },
+  ] as GalleryItem[],
+
+  // Source: User prompt & https://inamigosfoundation.org.in/contact
+  contactSection: {
+    label: "Contact",
+    heading: "Let's start a",
+    accent: "conversation.",
+    description:
+      "Reach out to collaborate, volunteer, or support our initiatives across India.",
+    newsletterHeading: "Stay Connected",
+    newsletterSubtext:
+      "Subscribe to receive updates on our programmes, events, and impact stories.",
+    newsletterPlaceholder: "Enter your email address",
+    newsletterButton: "Subscribe",
+    newsletterSuccess: "Thank you for subscribing to InAmigos Foundation updates.",
   },
 
   // Source: User-verified credentials & official email
