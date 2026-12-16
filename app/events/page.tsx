@@ -1,9 +1,19 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Calendar, MapPin } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { JoinBanner } from "@/components/sections/JoinBanner";
 import { siteContent } from "@/lib/content";
+
+export const metadata: Metadata = {
+  title: siteContent.eventsSection.label,
+  description: `${siteContent.eventsSection.heading} ${siteContent.eventsSection.accent}`,
+  openGraph: {
+    title: `${siteContent.eventsSection.label} | ${siteContent.brand.name}`,
+    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
+  },
+};
 
 function isUpcomingEvent(isoDate: string): boolean {
   const eventTime = Date.parse(isoDate);

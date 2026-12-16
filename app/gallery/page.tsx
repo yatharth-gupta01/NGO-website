@@ -1,6 +1,16 @@
+import type { Metadata } from "next";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { GalleryGridClient } from "@/components/sections/GalleryGridClient";
 import { siteContent } from "@/lib/content";
+
+export const metadata: Metadata = {
+  title: siteContent.gallerySection.label,
+  description: `${siteContent.gallerySection.heading} ${siteContent.gallerySection.accent}`,
+  openGraph: {
+    title: `${siteContent.gallerySection.label} | ${siteContent.brand.name}`,
+    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
+  },
+};
 
 export default function GalleryPage() {
   const { gallerySection } = siteContent;

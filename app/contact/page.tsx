@@ -1,7 +1,17 @@
+import type { Metadata } from "next";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { InquiryForm } from "@/components/sections/InquiryForm";
 import { siteContent } from "@/lib/content";
+
+export const metadata: Metadata = {
+  title: siteContent.contactPage.label,
+  description: `${siteContent.contactPage.heading} ${siteContent.contactPage.accent}`,
+  openGraph: {
+    title: `${siteContent.contactPage.label} | ${siteContent.brand.name}`,
+    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
+  },
+};
 
 export default function ContactPage() {
   const { contactPage, contact } = siteContent;

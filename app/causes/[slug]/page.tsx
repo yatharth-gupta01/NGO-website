@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -12,6 +13,25 @@ export function generateStaticParams() {
   return siteContent.causes.map((cause) => ({
     slug: cause.slug,
   }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const cause = siteContent.causes.find((c) => c.slug === slug);
+  if (!cause) return {};
+  return {
+    title: cause.name,
+    description: cause.description,
+    openGraph: {
+      title: `${cause.name} | ${siteContent.brand.name}`,
+      description: cause.description,
+      images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
+    },
+  };
 }
 
 export default async function CauseDetailPage({

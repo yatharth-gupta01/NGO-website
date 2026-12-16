@@ -1,9 +1,19 @@
+import type { Metadata } from "next";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { StorySection } from "@/components/sections/StorySection";
 import { PurposeStats } from "@/components/sections/PurposeStats";
 import { JoinBanner } from "@/components/sections/JoinBanner";
 import { siteContent } from "@/lib/content";
+
+export const metadata: Metadata = {
+  title: siteContent.ourStoryPage.label,
+  description: `${siteContent.ourStoryPage.heading} ${siteContent.ourStoryPage.accent}`,
+  openGraph: {
+    title: `${siteContent.ourStoryPage.label} | ${siteContent.brand.name}`,
+    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
+  },
+};
 
 export default function OurStoryPage() {
   const { ourStoryPage } = siteContent;

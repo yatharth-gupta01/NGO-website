@@ -21,8 +21,24 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: siteContent.brand.name,
-  description: siteContent.brand.domain,
+  metadataBase: new URL(siteContent.brand.domain),
+  title: {
+    default: siteContent.brand.name,
+    template: `%s | ${siteContent.brand.name}`,
+  },
+  description: `${siteContent.brand.name} — ${siteContent.commitmentStrip.heading}`,
+  openGraph: {
+    type: "website",
+    siteName: siteContent.brand.name,
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: siteContent.brand.name,
+      },
+    ],
+  },
 };
 
 export default function RootLayout({

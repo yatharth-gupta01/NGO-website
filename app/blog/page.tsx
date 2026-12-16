@@ -1,9 +1,19 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
 import { siteContent } from "@/lib/content";
+
+export const metadata: Metadata = {
+  title: siteContent.storiesCarousel.label,
+  description: `${siteContent.storiesCarousel.heading} ${siteContent.storiesCarousel.accent}`,
+  openGraph: {
+    title: `${siteContent.storiesCarousel.label} | ${siteContent.brand.name}`,
+    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
+  },
+};
 
 export default function BlogPage() {
   const { storiesCarousel, blogPosts } = siteContent;

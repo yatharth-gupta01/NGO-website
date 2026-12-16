@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -9,6 +10,25 @@ export function generateStaticParams() {
   return siteContent.blogPosts.map((post) => ({
     slug: post.slug,
   }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const post = siteContent.blogPosts.find((p) => p.slug === slug);
+  if (!post) return {};
+  return {
+    title: post.title,
+    description: post.excerpt,
+    openGraph: {
+      title: `${post.title} | ${siteContent.brand.name}`,
+      description: post.excerpt,
+      images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
+    },
+  };
 }
 
 export default async function BlogPostPage({

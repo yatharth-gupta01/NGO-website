@@ -1,7 +1,17 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { DonateForm } from "@/components/sections/DonateForm";
 import { siteContent } from "@/lib/content";
+
+export const metadata: Metadata = {
+  title: siteContent.nav.donateCta.label,
+  description: siteContent.donatePage.subtext,
+  openGraph: {
+    title: `${siteContent.nav.donateCta.label} | ${siteContent.brand.name}`,
+    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
+  },
+};
 
 export default function DonatePage() {
   const { donatePage } = siteContent;

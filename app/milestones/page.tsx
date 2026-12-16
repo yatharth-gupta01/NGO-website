@@ -1,7 +1,17 @@
+import type { Metadata } from "next";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { MilestonesTimeline } from "@/components/sections/MilestonesTimeline";
 import { JoinBanner } from "@/components/sections/JoinBanner";
 import { siteContent } from "@/lib/content";
+
+export const metadata: Metadata = {
+  title: siteContent.milestonesPage.label,
+  description: siteContent.milestonesPage.subtext,
+  openGraph: {
+    title: `${siteContent.milestonesPage.label} | ${siteContent.brand.name}`,
+    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
+  },
+};
 
 export default function MilestonesPage() {
   const { milestonesPage } = siteContent;

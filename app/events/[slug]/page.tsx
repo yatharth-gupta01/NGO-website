@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Calendar, MapPin } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -9,6 +10,25 @@ export function generateStaticParams() {
   return siteContent.events.map((event) => ({
     slug: event.slug,
   }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const event = siteContent.events.find((e) => e.slug === slug);
+  if (!event) return {};
+  return {
+    title: event.title,
+    description: event.description,
+    openGraph: {
+      title: `${event.title} | ${siteContent.brand.name}`,
+      description: event.description,
+      images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
+    },
+  };
 }
 
 function isUpcomingEvent(isoDate: string): boolean {

@@ -113,7 +113,7 @@ export function Header() {
             <div className="flex items-center gap-3">
               <Link
                 href={siteContent.nav.donateCta.href}
-                className="hidden sm:inline-flex items-center gap-2 rounded-btn bg-brand-warm px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-fast ease-out-expo hover:brightness-110 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-warm focus-visible:ring-offset-2"
+                className="hidden sm:inline-flex items-center gap-2 rounded-btn bg-[#C2410C] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-fast ease-out-expo hover:bg-[#9A3412] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C2410C] focus-visible:ring-offset-2"
               >
                 <Heart className="h-4 w-4" aria-hidden="true" />
                 <span>{siteContent.nav.donateCta.label}</span>
@@ -164,7 +164,7 @@ export function Header() {
             <Link
               href={siteContent.nav.donateCta.href}
               onClick={() => setMobileOpen(false)}
-              className="flex w-full items-center justify-center gap-2 rounded-btn bg-brand-warm px-6 py-3.5 text-base font-semibold text-white shadow-sm transition-transform active:scale-[0.98]"
+              className="flex w-full items-center justify-center gap-2 rounded-btn bg-[#C2410C] px-6 py-3.5 text-base font-semibold text-white shadow-sm transition-transform active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C2410C]"
             >
               <Heart className="h-4 w-4" aria-hidden="true" />
               <span>{siteContent.nav.donateCta.label}</span>

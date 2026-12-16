@@ -1,6 +1,16 @@
+import type { Metadata } from "next";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { InquiryForm } from "@/components/sections/InquiryForm";
 import { siteContent } from "@/lib/content";
+
+export const metadata: Metadata = {
+  title: siteContent.internshipsPage.label,
+  description: `${siteContent.internshipsPage.heading} ${siteContent.internshipsPage.accent}`,
+  openGraph: {
+    title: `${siteContent.internshipsPage.label} | ${siteContent.brand.name}`,
+    images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
+  },
+};
 
 export default function InternshipsPage() {
   const { internshipsPage } = siteContent;
