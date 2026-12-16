@@ -18,6 +18,24 @@ export interface SocialLink {
   href: string;
 }
 
+export interface HeroSlide {
+  id: "bachpanshala" | "udaan" | "jeev" | "sewa" | "prakriti";
+  label: string;
+  headlineLines: string[];
+  subtext: string;
+  exploreHref: string;
+  exploreLabel: string;
+  donateHref: string;
+  donateLabel: string;
+  imageSrc?: string;
+  imageAlt: string;
+}
+
+export interface CommitmentFact {
+  value: string;
+  label: string;
+}
+
 export interface CauseSummary {
   slug: "sewa" | "bachpanshala" | "jeev" | "udaan" | "prakriti" | "vikas";
   name: string;
@@ -52,6 +70,83 @@ export const siteContent = {
       label: "Donate",
       href: "/donate",
     },
+  },
+
+  // Source: https://inamigosfoundation.org.in (slide names from prompt; verbatim headlines/subtext/photos pending live-site scrape)
+  hero: {
+    slides: [
+      {
+        id: "bachpanshala",
+        label: "BachpanShala",
+        headlineLines: ["BachpanShala", "TODO: Exact Headline"],
+        subtext: "TODO: Copy exact subtext for BachpanShala slide from https://inamigosfoundation.org.in",
+        exploreHref: "/causes/bachpanshala",
+        exploreLabel: "Explore",
+        donateHref: "/donate",
+        donateLabel: "Donate",
+        imageAlt: "InAmigos Foundation BachpanShala initiative",
+      },
+      {
+        id: "udaan",
+        label: "Udaan",
+        headlineLines: ["Udaan", "TODO: Exact Headline"],
+        subtext: "TODO: Copy exact subtext for Udaan slide from https://inamigosfoundation.org.in",
+        exploreHref: "/causes/udaan",
+        exploreLabel: "Explore",
+        donateHref: "/donate",
+        donateLabel: "Donate",
+        imageAlt: "InAmigos Foundation Udaan initiative",
+      },
+      {
+        id: "jeev",
+        label: "Jeev",
+        headlineLines: ["Jeev", "TODO: Exact Headline"],
+        subtext: "TODO: Copy exact subtext for Jeev slide from https://inamigosfoundation.org.in",
+        exploreHref: "/causes/jeev",
+        exploreLabel: "Explore",
+        donateHref: "/donate",
+        donateLabel: "Donate",
+        imageAlt: "InAmigos Foundation Jeev initiative",
+      },
+      {
+        id: "sewa",
+        label: "Sewa",
+        headlineLines: ["Sewa", "TODO: Exact Headline"],
+        subtext: "TODO: Copy exact subtext for Sewa slide from https://inamigosfoundation.org.in",
+        exploreHref: "/causes/sewa",
+        exploreLabel: "Explore",
+        donateHref: "/donate",
+        donateLabel: "Donate",
+        imageAlt: "InAmigos Foundation Sewa initiative",
+      },
+      {
+        id: "prakriti",
+        label: "Prakriti",
+        headlineLines: ["Prakriti", "TODO: Exact Headline"],
+        subtext: "TODO: Copy exact subtext for Prakriti slide from https://inamigosfoundation.org.in",
+        exploreHref: "/causes/prakriti",
+        exploreLabel: "Explore",
+        donateHref: "/donate",
+        donateLabel: "Donate",
+        imageAlt: "InAmigos Foundation Prakriti initiative",
+      },
+    ] as HeroSlide[],
+    controls: {
+      previousLabel: "Previous slide",
+      nextLabel: "Next slide",
+      pauseLabel: "Pause slideshow",
+      playLabel: "Play slideshow",
+    },
+  },
+
+  // Source: User prompt & https://inamigosfoundation.org.in
+  commitmentStrip: {
+    heading: "A foundation. A shared commitment.",
+    facts: [
+      { value: "2020", label: "Founded" },
+      { value: "TODO", label: "Programmes (verify 6 causes vs 7 programmes)" },
+      { value: "Section 8", label: "Registered Non-Profit" },
+    ] as CommitmentFact[],
   },
 
   // Source: https://inamigosfoundation.org.in/causes/* (slugs from user prompt; descriptions pending live-site scrape)
