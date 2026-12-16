@@ -45,10 +45,10 @@ Analysis of the attached **Wollo** motion reference video (`media_1797429084239_
 
 ---
 
-## 2. Spark Reference Animations (Pending Second Video)
+## 2. Animations Observed in the Spark Video (`media_1797429211136_05c94cd0.jpg`)
 
-The following animations were requested for the Spark reference and will be verified and refined once the second motion video is shared:
-
-1. **Ripple Circles Behind the Hero Headline:** Concentric soft-mint rings behind/around the hero focal area expanding/pulsing gently via `transform: scale(...)` and `opacity` (also echoes the concentric photo-orbit rings visible in the NGO theme reference).
-2. **Testimonial Carousel with Progress Bar:** Horizontal slide transitions (`transform: translateX(...)`) paired with a timed/scrubbed progress indicator bar animated strictly via `transform: scaleX(0 -> 1)` (never animating `width`).
-3. **Giant Footer Wordmark:** Oversized `InAmigos` / `InAmigos Foundation` display wordmark anchored at the bottom of the footer, revealing smoothly (`transform: translateY(...)` + `opacity`) as the user reaches the bottom of the page.
+1. **Ripple Circles Behind the Hero Headline (`1.5s`, `3.0s`, `4.5s`):** Concentric soft-tinted circular rings centered behind the hero focal area and section titles (`"Welcome To Spark"`, `"How it works"`), pulsing/expanding gently via `transform: scale(...)` and `opacity`. Floating rounded-square avatar/badge cards sit along the outer orbit.
+2. **Word-by-Word Text Reveal with Highlighted Pill (`4.5s`, `12.0s–13.5s`):** Display phrases (`"How it [works]"`, `"Your [Personal] Shopping Guide"`) reveal sequentially with a bright, slightly tilted rounded-pill highlight (`transform: scale(...) rotate(...)`) behind the emphasized keyword and floating badge tokens.
+3. **Count-Up Metric Cards (`6.0s–7.5s`):** Stat numbers (e.g., `76+` → `120+`) count up smoothly inside rounded bento cards as they enter the viewport.
+4. **Testimonial Carousel with Progress Bar (`18.0s`):** Multi-card horizontal testimonial track (`transform: translateX(...)`) with prev/next arrow buttons, a numeric step indicator (`01/04`), and a bottom horizontal progress bar animated strictly via `transform: scaleX(...)` (`transform-origin: left`).
+5. **Giant Footer Wordmark (`19.5s–21.0s`):** Oversized brand wordmark (`Spark.co` / `InAmigos`) anchored at the bottom-left of the footer, revealing upward (`transform: translateY(...)` + `opacity`) as the footer enters the viewport.

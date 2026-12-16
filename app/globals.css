@@ -1,0 +1,38 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg-base: #ffffff;
+  --color-bg-mint-wash: #ecfdf5;
+  --color-bg-mint-glow: #d1fae5;
+  --color-ink-primary: #0b3b24;
+  --color-ink-dark: #0f291e;
+  --color-accent-mint: #34d399;
+  --color-accent-emerald: #10b981;
+  --color-accent-warm: #ea7a2e;
+}
+
+html {
+  background-color: var(--color-bg-base);
+  color: var(--color-ink-primary);
+  scroll-behavior: auto;
+}
+
+body {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  background-color: var(--color-bg-base);
+  color: #374151;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
