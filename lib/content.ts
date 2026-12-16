@@ -45,6 +45,12 @@ export interface ImpactStatRow {
   tag?: string;
 }
 
+export interface DonateAmountOption {
+  amount: number;
+  label: string;
+  impactText?: string;
+}
+
 export interface DonateStep {
   step: string;
   title: string;
@@ -433,6 +439,29 @@ export const siteContent = {
     newsletterPlaceholder: "Enter your email address",
     newsletterButton: "Subscribe",
     newsletterSuccess: "Thank you for subscribing to InAmigos Foundation updates.",
+  },
+
+  // Source: https://inamigosfoundation.org.in/donate (form structure from user prompt; gateway & 80G details pending live-site scrape)
+  donatePage: {
+    label: "Support InAmigos",
+    heading: "Make a",
+    accent: "Donation",
+    subtext: "Every contribution directly supports our registered grassroots initiatives.",
+    generalFundOption: {
+      value: "general",
+      label: "General Fund",
+    },
+    amounts: [
+      { amount: 500, label: "₹500", impactText: "" },
+      { amount: 1000, label: "₹1,000", impactText: "" },
+      { amount: 2500, label: "₹2,500", impactText: "" },
+      { amount: 5000, label: "₹5,000", impactText: "" },
+      { amount: 10000, label: "₹10,000", impactText: "" },
+    ] as DonateAmountOption[],
+    taxBenefitNote:
+      "Donations to InAmigos Foundation are eligible for 80G tax deduction under the Income Tax Act (exact 80G certificate text: TODO from /donate).",
+    paymentProviderNote:
+      "TODO: Verify payment gateway provider and automated receipt workflow from https://inamigosfoundation.org.in/donate.",
   },
 
   // Source: User-verified credentials & official email
