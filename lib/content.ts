@@ -36,6 +36,21 @@ export interface CommitmentFact {
   label: string;
 }
 
+export interface ImpactStatRow {
+  id: string;
+  value: string;
+  numericValue: number | null;
+  suffix: string;
+  label: string;
+  tag?: string;
+}
+
+export interface DonateStep {
+  step: string;
+  title: string;
+  description: string;
+}
+
 export interface CauseSummary {
   slug: "sewa" | "bachpanshala" | "jeev" | "udaan" | "prakriti" | "vikas";
   name: string;
@@ -215,6 +230,68 @@ export const siteContent = {
     ctaHref: "/our-story",
     imageSrc: undefined as string | undefined,
     imageAlt: "InAmigos Foundation community work in Bilaspur and across India",
+  },
+
+  // Source: https://inamigosfoundation.org.in (statement from user prompt; counter values pending live-site scroll capture)
+  purposeStats: {
+    statementPrefix: "Many hands. A",
+    highlightPhrase: "shared purpose",
+    statementSuffix: ".",
+    rows: [
+      {
+        id: "lives-impacted",
+        value: "TODO",
+        numericValue: null,
+        suffix: "+",
+        label: "Lives Impacted",
+      },
+      {
+        id: "volunteers",
+        value: "TODO",
+        numericValue: null,
+        suffix: "+",
+        label: "Volunteers",
+      },
+      {
+        id: "programmes",
+        value: "TODO",
+        numericValue: null,
+        suffix: "+",
+        label: "Programmes & Drives",
+      },
+      {
+        id: "communities",
+        value: "TODO",
+        numericValue: null,
+        suffix: "+",
+        label: "Communities Reached",
+      },
+    ] as ImpactStatRow[],
+  },
+
+  // Source: User prompt & https://inamigosfoundation.org.in/donate
+  joinBanner: {
+    heading: "Bring what you can.",
+    accent: "Be part of what comes next.",
+    donateCta: { label: "Donate", href: "/donate" },
+    volunteerCta: { label: "Become a volunteer", href: "/volunteer" },
+    steps: [
+      {
+        step: "01",
+        title: "Choose a cause",
+        description: "Select the initiative you want to support.",
+      },
+      {
+        step: "02",
+        title: "Pick an amount",
+        description: "Choose a contribution that fits your capacity.",
+      },
+      {
+        step: "03",
+        title: "Complete payment",
+        description: "Receive your 80G tax-exempt donation receipt.",
+      },
+    ] as DonateStep[],
   },
 
   // Source: User-verified credentials & official email
