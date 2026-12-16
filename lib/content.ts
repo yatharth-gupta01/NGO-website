@@ -64,6 +64,7 @@ export interface EventItem {
   displayDate: string;
   place: string;
   description: string;
+  details?: string[];
   imageSrc?: string;
   imageAlt: string;
 }
@@ -74,6 +75,7 @@ export interface BlogPostItem {
   category: string;
   publishedAt: string;
   excerpt: string;
+  body: string[];
   imageSrc?: string;
   imageAlt: string;
 }
@@ -406,6 +408,9 @@ export const siteContent = {
       category: "Impact",
       publishedAt: "TODO: Date",
       excerpt: "TODO: Copy exact excerpt from https://inamigosfoundation.org.in/blog.",
+      body: [
+        "TODO: Copy exact full article text and date from https://inamigosfoundation.org.in/blog.",
+      ],
       imageAlt: "InAmigos Foundation field story 1",
     },
     {
@@ -414,6 +419,9 @@ export const siteContent = {
       category: "Community",
       publishedAt: "TODO: Date",
       excerpt: "TODO: Copy exact excerpt from https://inamigosfoundation.org.in/blog.",
+      body: [
+        "TODO: Copy exact full article text and date from https://inamigosfoundation.org.in/blog.",
+      ],
       imageAlt: "InAmigos Foundation field story 2",
     },
     {
@@ -422,6 +430,9 @@ export const siteContent = {
       category: "Education",
       publishedAt: "TODO: Date",
       excerpt: "TODO: Copy exact excerpt from https://inamigosfoundation.org.in/blog.",
+      body: [
+        "TODO: Copy exact full article text and date from https://inamigosfoundation.org.in/blog.",
+      ],
       imageAlt: "InAmigos Foundation field story 3",
     },
   ] as BlogPostItem[],
