@@ -86,6 +86,13 @@ export interface GalleryItem {
   imageAlt: string;
 }
 
+export interface MilestoneItem {
+  id: string;
+  year: string;
+  title: string;
+  description: string;
+}
+
 export interface CauseSummary {
   slug: "sewa" | "bachpanshala" | "jeev" | "udaan" | "prakriti" | "vikas";
   name: string;
@@ -490,6 +497,59 @@ export const siteContent = {
     paymentProviderNote:
       "TODO: Verify payment gateway provider and automated receipt workflow from https://inamigosfoundation.org.in/donate.",
   },
+
+  // Source: https://inamigosfoundation.org.in/about (verbatim copy pending live-site scrape)
+  aboutPage: {
+    label: "About Us",
+    heading: "Who We",
+    accent: "Are",
+    paragraphs: [
+      "TODO: Copy exact About Us mission, vision, and overview paragraphs from https://inamigosfoundation.org.in/about.",
+    ],
+  },
+
+  // Source: https://inamigosfoundation.org.in/our-story (verbatim founding details pending live-site scrape)
+  ourStoryPage: {
+    label: "Our Story",
+    heading: "Founded in Bilaspur.",
+    accent: "Built to work across India.",
+    foundingYear: "2020",
+    foundingPlace: "Bilaspur, Chhattisgarh",
+    paragraphs: [
+      "TODO: Copy exact founding story details from https://inamigosfoundation.org.in/our-story.",
+    ],
+  },
+
+  // Source: https://inamigosfoundation.org.in/milestones (exact milestones pending live-site scrape)
+  milestonesPage: {
+    label: "Milestones",
+    heading: "Our",
+    accent: "Journey",
+    subtext: "Key moments in InAmigos Foundation's growth since 2020.",
+  },
+  milestones: [
+    {
+      id: "m-2020",
+      year: "2020",
+      title: "Foundation Established in Bilaspur",
+      description:
+        "TODO: Copy exact 2020 founding milestone details from https://inamigosfoundation.org.in/milestones.",
+    },
+    {
+      id: "m-causes",
+      year: "TODO",
+      title: "Expansion Across Six Core Causes",
+      description:
+        "TODO: Copy exact milestone details from https://inamigosfoundation.org.in/milestones.",
+    },
+    {
+      id: "m-credentials",
+      year: "TODO",
+      title: "Section 8, 80G & 12A, CSR-1 & NITI Aayog Recognition",
+      description:
+        "TODO: Copy exact registration & credential milestone dates from https://inamigosfoundation.org.in/milestones.",
+    },
+  ] as MilestoneItem[],
 
   // Source: User-verified credentials & official email
   credentials: [
