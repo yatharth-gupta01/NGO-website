@@ -16,6 +16,7 @@ interface CauseHeroProps {
 
 export function CauseHero({ cause }: CauseHeroProps) {
   const sectionRef = useRef<HTMLElement>(null);
+  const mediaStageRef = useRef<HTMLDivElement>(null);
   const mediaFrameRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
@@ -35,26 +36,26 @@ export function CauseHero({ cause }: CauseHeroProps) {
         }
       });
 
-      // Pin cause hero, 3D rotateX flatten & scale photo frame on ALL viewports
+      // Let headline scroll up naturally, then pin the FULL centered photo frame & smoothly zoom
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        if (!sectionRef.current || !mediaFrameRef.current) return;
+        if (!mediaStageRef.current || !mediaFrameRef.current) return;
         const isDesktop = window.innerWidth >= 768;
 
         gsap.fromTo(
           mediaFrameRef.current,
-          { rotateX: 14, scale: 0.94, yPercent: 0 },
+          { rotateX: 12, scale: 0.94 },
           {
             rotateX: 0,
             scale: 1.0,
-            yPercent: isDesktop ? -2 : -1,
             ease: "none",
-            transformOrigin: "center top",
+            transformOrigin: "center center",
             scrollTrigger: {
-              trigger: sectionRef.current,
-              start: "top top",
-              end: isDesktop ? "+=65%" : "+=45%",
+              trigger: mediaStageRef.current,
+              start: "center center",
+              end: isDesktop ? "+=50%" : "+=35%",
               pin: true,
-              scrub: 0.5,
+              pinSpacing: true,
+              scrub: 0.45,
               anticipatePin: 1,
             },
           }
@@ -95,11 +96,11 @@ export function CauseHero({ cause }: CauseHeroProps) {
           </Button>
         </div>
 
-        <div style={{ perspective: "1400px" }} className="mt-8 w-full max-w-6xl mx-auto">
+        <div ref={mediaStageRef} style={{ perspective: "1400px" }} className="mt-8 w-full max-w-6xl mx-auto">
           <div
             ref={mediaFrameRef}
             style={{ transformStyle: "preserve-3d" }}
-            className="w-full aspect-[16/9] rounded-frame overflow-hidden border border-brand-border-mint bg-brand-sage-tint shadow-card-hover relative will-change-transform"
+            className="w-full aspect-[16/9] max-h-[76vh] rounded-frame overflow-hidden border border-brand-border-mint bg-brand-sage-tint shadow-card-hover relative will-change-transform"
           >
             {cause.imageSrc ? (
               <Image
