@@ -97,7 +97,7 @@ export function Header() {
                 width={44}
                 height={44}
                 priority
-                className="h-11 w-11 object-contain shrink-0 mix-blend-multiply animate-logo-float"
+                className="h-11 w-11 object-contain shrink-0 animate-logo-float"
               />
               <span>{siteContent.brand.name}</span>
             </Link>

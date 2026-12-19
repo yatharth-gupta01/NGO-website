@@ -62,7 +62,7 @@ export function Footer() {
                   alt={siteContent.brand.logoAlt}
                   width={48}
                   height={48}
-                  className="h-12 w-12 object-contain shrink-0 mix-blend-multiply animate-logo-float"
+                  className="h-12 w-12 object-contain shrink-0 animate-logo-float"
                 />
                 <p className="font-display text-2xl font-bold uppercase tracking-tight text-brand-ink-primary">
                   {siteContent.brand.name}

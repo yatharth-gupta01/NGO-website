@@ -111,8 +111,8 @@ export const siteContent = {
     name: "InAmigos Foundation",
     shortWordmark: "InAmigos",
     domain: "https://inamigosfoundation.org.in",
-    // Source: https://inamigosfoundation.org.in/logo/mark.png (unchanged official logo, transparent/light background)
-    logoPath: "/images/inamigos-logo.png",
+    // Source: https://inamigosfoundation.org.in/logo/mark.png (background removed via sharp, artwork unchanged)
+    logoPath: "/images/inamigos-logo-transparent.png",
     logoAlt: "InAmigos Foundation official logo",
   },
 
