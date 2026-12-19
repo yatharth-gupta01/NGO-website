@@ -124,7 +124,7 @@ export function CausesGrid() {
                 <Tilt3D maxTilt={7} className="h-full rounded-card">
                   <Link
                     href={cause.href}
-                    className="group relative flex h-full flex-col justify-between rounded-card border border-brand-border-subtle bg-brand-base p-6 shadow-card transition-all duration-fast ease-out-expo hover:border-brand-border-mint hover:shadow-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-emerald"
+                    className="group relative flex h-full flex-col justify-between overflow-hidden rounded-card border border-brand-border-subtle bg-brand-base p-6 shadow-card transition-all duration-fast ease-out-expo hover:border-brand-border-mint hover:shadow-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-emerald"
                   >
                     <div>
                       <div className="flex items-start justify-between gap-4">
@@ -145,7 +145,7 @@ export function CausesGrid() {
                         {cause.name}
                       </h3>
 
-                      <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-brand-ink-body">
+                      <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-brand-ink-body [overflow-wrap:anywhere]">
                         {cause.description}
                       </p>
                     </div>

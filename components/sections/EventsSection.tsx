@@ -74,7 +74,7 @@ export function EventsSection() {
                         <span>{event.place}</span>
                       </p>
 
-                      <p className="mt-3 text-sm sm:text-base text-brand-ink-body line-clamp-2">
+                      <p className="mt-3 text-sm sm:text-base text-brand-ink-body line-clamp-2 [overflow-wrap:anywhere]">
                         {event.description}
                       </p>
                     </div>

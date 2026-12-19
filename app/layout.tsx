@@ -58,7 +58,7 @@ export default function RootLayout({
       >
         <LenisProvider>
           <Header />
-          <main className="flex-1">{children}</main>
+          <main className="flex-1 w-full overflow-x-clip">{children}</main>
           <Footer />
         </LenisProvider>
       </body>

@@ -21,10 +21,22 @@ export function GallerySection() {
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const completedRef = useRef(false);
-  const dragState = useRef<{ active: boolean; startX: number; currentX: number }>({
+  const dragState = useRef<{
+    active: boolean;
+    startPointerX: number;
+    startTrackX: number;
+    currentX: number;
+    lastX: number;
+    lastTime: number;
+    velocity: number;
+  }>({
     active: false,
-    startX: 0,
+    startPointerX: 0,
+    startTrackX: 0,
     currentX: 0,
+    lastX: 0,
+    lastTime: 0,
+    velocity: 0,
   });
 
   const filteredItems = useMemo(
@@ -114,16 +126,34 @@ export function GallerySection() {
     const track = trackRef.current;
     if (!track) return;
     gsap.killTweensOf(track);
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+    const current = Number(gsap.getProperty(track, "x"));
+    const safeCurrent = Number.isNaN(current) ? dragState.current.currentX : current;
     dragState.current = {
       active: true,
-      startX: e.clientX - dragState.current.currentX,
-      currentX: dragState.current.currentX,
+      startPointerX: e.clientX,
+      startTrackX: safeCurrent,
+      currentX: safeCurrent,
+      lastX: e.clientX,
+      lastTime: performance.now(),
+      velocity: 0,
     };
   };
 
   const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!dragState.current.active || !trackRef.current) return;
-    const raw = e.clientX - dragState.current.startX;
+    const now = performance.now();
+    const dt = Math.max(8, now - dragState.current.lastTime);
+    const dx = e.clientX - dragState.current.lastX;
+    dragState.current.velocity = dx / dt;
+    dragState.current.lastX = e.clientX;
+    dragState.current.lastTime = now;
+
+    // 1.7x responsive swipe sensitivity so mobile left/right swipes feel crisp & fast
+    const multiplier = e.pointerType === "touch" ? 1.7 : 1.25;
+    const raw =
+      dragState.current.startTrackX +
+      (e.clientX - dragState.current.startPointerX) * multiplier;
     const maxDrag = Math.max(
       0,
       trackRef.current.scrollWidth - (trackRef.current.parentElement?.clientWidth ?? 0)
@@ -133,8 +163,27 @@ export function GallerySection() {
     gsap.set(trackRef.current, { x: clamped });
   };
 
-  const onPointerUp = () => {
+  const onPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragState.current.active || !trackRef.current) return;
     dragState.current.active = false;
+    e.currentTarget.releasePointerCapture?.(e.pointerId);
+
+    const maxDrag = Math.max(
+      0,
+      trackRef.current.scrollWidth - (trackRef.current.parentElement?.clientWidth ?? 0)
+    );
+    // Smooth momentum throw on swipe release
+    const momentum = dragState.current.velocity * 260;
+    const target = Math.max(
+      -maxDrag,
+      Math.min(0, dragState.current.currentX + momentum)
+    );
+    dragState.current.currentX = target;
+    gsap.to(trackRef.current, {
+      x: target,
+      duration: 0.45,
+      ease: "power3.out",
+    });
   };
 
   return (
@@ -178,14 +227,18 @@ export function GallerySection() {
           </div>
         </div>
 
-        {/* Horizontal Track (drag + scroll-pin on desktop & mobile) */}
-        <div className="mt-10 overflow-hidden cursor-grab active:cursor-grabbing select-none">
+        {/* Horizontal Track (fast touch swipe + drag + scroll-pin) */}
+        <div
+          style={{ touchAction: "pan-y" }}
+          className="mt-10 overflow-hidden cursor-grab active:cursor-grabbing select-none"
+        >
           <div
             ref={trackRef}
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
             onPointerUp={onPointerUp}
-            onPointerLeave={onPointerUp}
+            onPointerCancel={onPointerUp}
+            style={{ touchAction: "pan-y" }}
             className="flex gap-6 will-change-transform"
           >
             {filteredItems.map((item) => (

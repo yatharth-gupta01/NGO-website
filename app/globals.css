@@ -17,13 +17,16 @@ html {
   background-color: var(--color-bg-base);
   color: var(--color-ink-primary);
   scroll-behavior: auto;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
   font-family: var(--font-sans), system-ui, sans-serif;
   background-color: var(--color-bg-base);
   color: #374151;
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
   -webkit-font-smoothing: antialiased;
 }
 
