@@ -36,12 +36,12 @@ export function MilestonesTimeline() {
         }
       });
 
-      // Desktop (>= 768px): entries fade in alternately from left / right
-      mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
+      // Alternating left/right fade-in on ALL viewports
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
         const entries =
           containerRef.current?.querySelectorAll<HTMLElement>("[data-milestone-entry]");
         entries?.forEach((entry, idx) => {
-          const fromX = idx % 2 === 0 ? -32 : 32;
+          const fromX = idx % 2 === 0 ? -28 : 28;
           gsap.from(entry, {
             x: fromX,
             opacity: 0,
@@ -49,26 +49,7 @@ export function MilestonesTimeline() {
             ease: "power3.out",
             scrollTrigger: {
               trigger: entry,
-              start: "top 85%",
-              once: true,
-            },
-          });
-        });
-      });
-
-      // Mobile (< 768px): simple vertical fade-in
-      mm.add("(max-width: 767px) and (prefers-reduced-motion: no-preference)", () => {
-        const entries =
-          containerRef.current?.querySelectorAll<HTMLElement>("[data-milestone-entry]");
-        entries?.forEach((entry) => {
-          gsap.from(entry, {
-            y: 22,
-            opacity: 0,
-            duration: 0.55,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: entry,
-              start: "top 92%",
+              start: "top 90%",
               once: true,
             },
           });

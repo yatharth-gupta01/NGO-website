@@ -34,12 +34,12 @@ export function GallerySection() {
     [gallery, gallerySection.allTag, selectedTag]
   );
 
-  // Desktop (>= 768px): pinned horizontal scroll via GSAP ScrollTrigger
+  // Pinned horizontal scroll via GSAP ScrollTrigger on ALL viewports
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
 
-      mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
         const track = trackRef.current;
         const section = sectionRef.current;
         if (!track || !section) return;
@@ -55,9 +55,9 @@ export function GallerySection() {
           scrollTrigger: {
             trigger: section,
             start: "top top",
-            end: () => `+=${getDistance() + 240}`,
+            end: () => `+=${getDistance() + 180}`,
             pin: true,
-            scrub: 0.7,
+            scrub: 0.6,
             invalidateOnRefresh: true,
           },
         });
@@ -133,15 +133,15 @@ export function GallerySection() {
           </div>
         </div>
 
-        {/* Horizontal Track (drag + desktop scroll-pin; simple snap scroll on mobile) */}
-        <div className="mt-10 overflow-x-auto md:overflow-hidden cursor-grab active:cursor-grabbing select-none">
+        {/* Horizontal Track (drag + scroll-pin on desktop & mobile) */}
+        <div className="mt-10 overflow-hidden cursor-grab active:cursor-grabbing select-none">
           <div
             ref={trackRef}
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
             onPointerUp={onPointerUp}
             onPointerLeave={onPointerUp}
-            className="flex gap-6 snap-x snap-mandatory md:snap-none will-change-transform"
+            className="flex gap-6 will-change-transform"
           >
             {filteredItems.map((item) => (
               <figure

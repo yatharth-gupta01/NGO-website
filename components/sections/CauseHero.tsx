@@ -35,48 +35,26 @@ export function CauseHero({ cause }: CauseHeroProps) {
         }
       });
 
-      // Mobile (< 768px): unpinned lightweight scroll-linked 3D flatten & scale
-      mm.add("(max-width: 767px) and (prefers-reduced-motion: no-preference)", () => {
-        if (!mediaFrameRef.current) return;
-
-        gsap.fromTo(
-          mediaFrameRef.current,
-          { rotateX: 10, scale: 0.94, y: 16 },
-          {
-            rotateX: 0,
-            scale: 1.03,
-            y: -8,
-            ease: "none",
-            transformOrigin: "center top",
-            scrollTrigger: {
-              trigger: mediaFrameRef.current,
-              start: "top 95%",
-              end: "bottom 25%",
-              scrub: 0.4,
-            },
-          }
-        );
-      });
-
-      // Same 3D flatten + scale-up + pin hero motion as Home on desktop (>= 768px)
-      mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
+      // Pin cause hero, 3D rotateX flatten & scale photo frame on ALL viewports
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
         if (!sectionRef.current || !mediaFrameRef.current) return;
+        const isDesktop = window.innerWidth >= 768;
 
         gsap.fromTo(
           mediaFrameRef.current,
-          { rotateX: 12, scale: 0.98, yPercent: 0 },
+          { rotateX: 14, scale: 0.96, yPercent: 0 },
           {
             rotateX: 0,
-            scale: 1.18,
-            yPercent: -6,
+            scale: isDesktop ? 1.18 : 1.12,
+            yPercent: isDesktop ? -6 : -4,
             ease: "none",
             transformOrigin: "center top",
             scrollTrigger: {
               trigger: sectionRef.current,
               start: "top top",
-              end: "+=80%",
+              end: isDesktop ? "+=80%" : "+=50%",
               pin: true,
-              scrub: 0.6,
+              scrub: 0.5,
               anticipatePin: 1,
             },
           }
