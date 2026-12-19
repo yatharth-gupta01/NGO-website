@@ -67,23 +67,34 @@ export function CausesGrid() {
         );
       });
 
-      // Mobile (< 768px): simple stacked reveal
+      // Mobile (< 768px): crisp stacked 3D reveal
       mm.add("(max-width: 767px) and (prefers-reduced-motion: no-preference)", () => {
         const cards = sectionRef.current?.querySelectorAll<HTMLElement>("[data-cause-card]");
         if (!cards?.length) return;
 
         cards.forEach((card) => {
-          gsap.from(card, {
-            y: 24,
-            opacity: 0,
-            duration: 0.55,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: card,
-              start: "top 88%",
-              once: true,
+          gsap.fromTo(
+            card,
+            {
+              y: 30,
+              rotateX: 12,
+              opacity: 0,
+              transformPerspective: 900,
+              transformOrigin: "center bottom",
             },
-          });
+            {
+              y: 0,
+              rotateX: 0,
+              opacity: 1,
+              duration: 0.65,
+              ease: "power3.out",
+              scrollTrigger: {
+                trigger: card,
+                start: "top 92%",
+                once: true,
+              },
+            }
+          );
         });
       });
     },

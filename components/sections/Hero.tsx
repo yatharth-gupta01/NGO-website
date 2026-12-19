@@ -94,6 +94,29 @@ export function Hero() {
         });
       });
 
+      // Mobile (< 768px): unpinned lightweight scroll-linked 3D flatten & scale so animations are clearly visible
+      mm.add("(max-width: 767px) and (prefers-reduced-motion: no-preference)", () => {
+        if (!mediaFrameRef.current) return;
+
+        gsap.fromTo(
+          mediaFrameRef.current,
+          { rotateX: 10, scale: 0.94, y: 16 },
+          {
+            rotateX: 0,
+            scale: 1.03,
+            y: -8,
+            ease: "none",
+            transformOrigin: "center top",
+            scrollTrigger: {
+              trigger: mediaFrameRef.current,
+              start: "top 95%",
+              end: "bottom 25%",
+              scrub: 0.4,
+            },
+          }
+        );
+      });
+
       // Desktop-only (>= 768px): pin hero, 3D rotateX flatten & scale photo frame to fill screen
       mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
         if (!sectionRef.current || !mediaFrameRef.current) return;
@@ -225,7 +248,7 @@ export function Hero() {
         />
       </div>
 
-      {/* Floating Icon Chips (desktop mouse-reactive, mobile gentle drift) */}
+      {/* Floating Icon Chips (visible on mobile with gentle drift; mouse-reactive on desktop) */}
       <div
         aria-hidden="true"
         className="pointer-events-none w-full relative"
@@ -234,9 +257,9 @@ export function Hero() {
           <div
             key={label}
             data-float-chip
-            className={`hidden sm:flex absolute ${pos} z-20 h-11 w-11 items-center justify-center rounded-card border border-brand-border-mint bg-white/90 text-brand-forest shadow-card backdrop-blur-sm`}
+            className={`flex absolute ${pos} z-20 h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-card border border-brand-border-mint bg-white/90 text-brand-forest shadow-card backdrop-blur-sm`}
           >
-            <Icon className="h-5 w-5" />
+            <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
           </div>
         ))}
       </div>

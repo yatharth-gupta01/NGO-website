@@ -40,6 +40,26 @@ export function StorySection() {
         }
       });
 
+      // Mobile (< 768px): lighter scroll parallax so depth motion is visible on phones
+      mm.add("(max-width: 767px) and (prefers-reduced-motion: no-preference)", () => {
+        if (!imageRef.current || !sectionRef.current) return;
+
+        gsap.fromTo(
+          imageRef.current,
+          { yPercent: -4 },
+          {
+            yPercent: 4,
+            ease: "none",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top 95%",
+              end: "bottom top",
+              scrub: 0.4,
+            },
+          }
+        );
+      });
+
       // Desktop-only slight image parallax (>= 768px)
       mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
         if (!imageRef.current || !sectionRef.current) return;

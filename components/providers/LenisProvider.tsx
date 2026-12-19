@@ -32,7 +32,12 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
     gsap.ticker.add(update);
     gsap.ticker.lagSmoothing(0);
 
+    const refreshTimer = window.setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 350);
+
     return () => {
+      window.clearTimeout(refreshTimer);
       gsap.ticker.remove(update);
       lenis.destroy();
     };

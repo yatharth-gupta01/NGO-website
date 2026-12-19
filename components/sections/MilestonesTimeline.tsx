@@ -68,7 +68,7 @@ export function MilestonesTimeline() {
             ease: "power3.out",
             scrollTrigger: {
               trigger: entry,
-              start: "top 88%",
+              start: "top 92%",
               once: true,
             },
           });

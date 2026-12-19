@@ -40,7 +40,7 @@ export function SectionHeading({
           ease: "power3.out",
           scrollTrigger: {
             trigger: containerRef.current,
-            start: "top 86%",
+            start: "top 92%",
             once: true,
           },
         });

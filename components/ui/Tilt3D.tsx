@@ -106,7 +106,7 @@ export function Tilt3D({
       <div
         ref={innerRef}
         style={{ transformStyle: "preserve-3d" }}
-        className="relative h-full w-full will-change-transform"
+        className="relative h-full w-full will-change-transform transition-transform duration-fast active:scale-[0.985] md:active:scale-100"
       >
         {children}
         {glare && (

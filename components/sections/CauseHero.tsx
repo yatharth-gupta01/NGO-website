@@ -35,6 +35,29 @@ export function CauseHero({ cause }: CauseHeroProps) {
         }
       });
 
+      // Mobile (< 768px): unpinned lightweight scroll-linked 3D flatten & scale
+      mm.add("(max-width: 767px) and (prefers-reduced-motion: no-preference)", () => {
+        if (!mediaFrameRef.current) return;
+
+        gsap.fromTo(
+          mediaFrameRef.current,
+          { rotateX: 10, scale: 0.94, y: 16 },
+          {
+            rotateX: 0,
+            scale: 1.03,
+            y: -8,
+            ease: "none",
+            transformOrigin: "center top",
+            scrollTrigger: {
+              trigger: mediaFrameRef.current,
+              start: "top 95%",
+              end: "bottom 25%",
+              scrub: 0.4,
+            },
+          }
+        );
+      });
+
       // Same 3D flatten + scale-up + pin hero motion as Home on desktop (>= 768px)
       mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
         if (!sectionRef.current || !mediaFrameRef.current) return;
