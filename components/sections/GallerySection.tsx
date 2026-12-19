@@ -34,7 +34,7 @@ export function GallerySection() {
     [gallery, gallerySection.allTag, selectedTag]
   );
 
-  // Pinned horizontal scroll via GSAP ScrollTrigger on ALL viewports
+  // One-time horizontal showcase when scrolling down into the gallery (never re-pins on scroll up)
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
@@ -49,18 +49,27 @@ export function GallerySection() {
 
         if (getDistance() <= 0) return;
 
-        gsap.to(track, {
-          x: () => -getDistance(),
-          ease: "none",
-          scrollTrigger: {
-            trigger: section,
-            start: "top top",
-            end: () => `+=${getDistance() + 180}`,
-            pin: true,
-            scrub: 0.6,
-            invalidateOnRefresh: true,
-          },
-        });
+        gsap.fromTo(
+          track,
+          { x: 0 },
+          {
+            x: () => -getDistance(),
+            duration: 9,
+            ease: "sine.inOut",
+            onUpdate: () => {
+              const current = Number(gsap.getProperty(track, "x"));
+              if (!Number.isNaN(current)) {
+                dragState.current.currentX = current;
+              }
+            },
+            scrollTrigger: {
+              trigger: section,
+              start: "top 70%",
+              once: true,
+              invalidateOnRefresh: true,
+            },
+          }
+        );
       });
     },
     { scope: sectionRef, dependencies: [selectedTag] }
@@ -69,6 +78,7 @@ export function GallerySection() {
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     const track = trackRef.current;
     if (!track) return;
+    gsap.killTweensOf(track);
     dragState.current = {
       active: true,
       startX: e.clientX - dragState.current.currentX,
