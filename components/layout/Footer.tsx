@@ -51,7 +51,7 @@ export function Footer() {
       ref={footerRef}
       className="relative overflow-hidden border-t border-brand-border-subtle bg-gradient-to-b from-brand-base to-brand-mint-wash/60 pt-16 pb-8"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
         {/* Top Row: Contact, Credentials & Link Columns */}
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12 pb-12 border-b border-brand-border-subtle">
           <div className="md:col-span-5 space-y-5">

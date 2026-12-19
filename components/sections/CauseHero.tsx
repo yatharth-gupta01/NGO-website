@@ -69,7 +69,7 @@ export function CauseHero({ cause }: CauseHeroProps) {
       aria-label={cause.name}
       className="relative z-10 min-h-[88vh] md:min-h-screen overflow-hidden bg-gradient-to-b from-brand-mint-wash/70 via-brand-base to-brand-mint-wash/40 pt-28 md:pt-32 pb-16"
     >
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center">
+      <div className="relative z-10 w-full px-5 sm:px-8 lg:px-12 xl:px-16 flex flex-col items-center text-center">
         <span className="inline-flex items-center gap-2 rounded-full border border-brand-border-mint bg-white/90 px-4 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-brand-forest shadow-sm mb-5">
           <span className="h-1.5 w-1.5 rounded-full bg-brand-warm" />
           {cause.category}
@@ -94,7 +94,7 @@ export function CauseHero({ cause }: CauseHeroProps) {
           </Button>
         </div>
 
-        <div style={{ perspective: "1400px" }} className="mt-10 w-full max-w-5xl">
+        <div style={{ perspective: "1400px" }} className="mt-10 w-full max-w-[1440px]">
           <div
             ref={mediaFrameRef}
             style={{ transformStyle: "preserve-3d" }}

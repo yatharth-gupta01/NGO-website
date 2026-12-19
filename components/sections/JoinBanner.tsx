@@ -15,7 +15,7 @@ export function JoinBanner() {
       aria-label={`${heading} ${accent}`}
       className="relative py-16 md:py-24 bg-brand-base"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
         <Reveal>
           <div className="relative overflow-hidden rounded-frame border border-brand-border-mint bg-gradient-to-br from-brand-mint-wash via-brand-sage-tint to-brand-mint-glow/70 p-8 sm:p-12 md:p-16 shadow-card-hover">
             {/* Soft ambient glow */}

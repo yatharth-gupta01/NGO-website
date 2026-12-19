@@ -69,7 +69,7 @@ export function StorySection() {
       aria-label={storySection.label}
       className="relative py-20 md:py-28 bg-brand-base overflow-hidden"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* 3D Parallax Image Frame */}
           <div className="lg:col-span-6">

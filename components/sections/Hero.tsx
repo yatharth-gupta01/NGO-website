@@ -228,7 +228,7 @@ export function Hero() {
       {/* Floating Icon Chips (desktop mouse-reactive, mobile gentle drift) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none mx-auto max-w-7xl relative"
+        className="pointer-events-none w-full relative"
       >
         {floatingIcons.map(({ Icon, label, pos }) => (
           <div
@@ -241,7 +241,7 @@ export function Hero() {
         ))}
       </div>
 
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center">
+      <div className="relative z-10 w-full px-5 sm:px-8 lg:px-12 xl:px-16 flex flex-col items-center text-center">
         {/* Slide Content Stack (cross-fade via opacity) */}
         <div className="relative w-full max-w-4xl min-h-[260px] sm:min-h-[280px] flex items-center justify-center">
           {slides.map((slide, idx) => {
@@ -355,7 +355,7 @@ export function Hero() {
         {/* Expanding 3D Hero Photo Frame (rotates flat & scales up on scroll on desktop >= 768px) */}
         <div
           style={{ perspective: "1400px" }}
-          className="mt-10 w-full max-w-5xl"
+          className="mt-10 w-full max-w-[1440px]"
         >
           <div
             ref={mediaFrameRef}

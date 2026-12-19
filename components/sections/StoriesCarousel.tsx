@@ -30,7 +30,7 @@ export function StoriesCarousel() {
       aria-label={storiesCarousel.label}
       className="relative py-20 md:py-28 bg-brand-base overflow-hidden"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
           <SectionHeading
             label={storiesCarousel.label}

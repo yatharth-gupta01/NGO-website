@@ -105,7 +105,7 @@ export function PurposeStats() {
       aria-label={`${statementPrefix} ${highlightPhrase}${statementSuffix}`}
       className="relative py-20 md:py-28 bg-brand-base"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
         {/* Word-by-word editorial statement */}
         <div
           data-statement

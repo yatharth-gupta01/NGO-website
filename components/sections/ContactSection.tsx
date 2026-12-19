@@ -23,7 +23,7 @@ export function ContactSection() {
       aria-label={contactSection.label}
       className="relative py-20 md:py-28 bg-brand-base"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Contact Info */}
           <div className="lg:col-span-6 space-y-6">

@@ -96,7 +96,7 @@ export function CausesGrid() {
       aria-labelledby="causes-heading"
       className="relative py-20 md:py-28 bg-gradient-to-b from-brand-base via-brand-mint-wash/35 to-brand-base"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
         <SectionHeading
           label={causesSection.label}
           heading={causesSection.heading}

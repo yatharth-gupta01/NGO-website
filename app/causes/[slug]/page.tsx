@@ -87,7 +87,7 @@ export default async function CauseDetailPage({
       {/* Related Gallery Photos */}
       {relatedGallery.length > 0 && (
         <section className="py-16 md:py-20 bg-brand-mint-wash/40">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
             <SectionHeading
               label={siteContent.gallerySection.label}
               heading={cause.name}

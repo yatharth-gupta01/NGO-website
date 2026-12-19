@@ -78,7 +78,7 @@ export function Header() {
           hidden ? "-translate-y-full" : "translate-y-0"
         }`}
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-3 md:pt-4">
+        <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16 pt-3 md:pt-4">
           <div
             className={`flex items-center justify-between px-4 sm:px-6 py-3 transition-all duration-base ease-out-expo ${
               scrolled
