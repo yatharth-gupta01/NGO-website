@@ -374,9 +374,10 @@ export function Hero() {
                     src={slide.imageSrc}
                     alt={slide.imageAlt}
                     fill
+                    quality={90}
                     priority={idx === 0}
-                    sizes="(max-width: 1024px) 100vw, 1024px"
-                    className="object-cover"
+                    sizes="(max-width: 1024px) 100vw, 1440px"
+                    className="object-cover object-center"
                   />
                 ) : (
                   <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-brand-mint-wash via-brand-sage-tint to-brand-mint-glow/60 p-8 text-center">

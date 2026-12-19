@@ -146,8 +146,8 @@ export const siteContent = {
         exploreLabel: "Explore",
         donateHref: "/donate",
         donateLabel: "Donate",
-        imageSrc: "/images/children-learning-materials.webp",
-        imageAlt: "Children with learning materials — BachpanShala",
+        imageSrc: "/images/bachpanshala-learning.webp",
+        imageAlt: "Smiling children holding books at BachpanShala",
       },
       {
         id: "udaan",
@@ -158,8 +158,8 @@ export const siteContent = {
         exploreLabel: "Explore",
         donateHref: "/donate",
         donateLabel: "Donate",
-        imageSrc: "/images/hero-slide-udaan.webp",
-        imageAlt: "InAmigos Foundation Udaan initiative",
+        imageSrc: "/images/community-engagement.webp",
+        imageAlt: "InAmigos Foundation community outreach and empowerment",
       },
       {
         id: "jeev",
@@ -245,8 +245,8 @@ export const siteContent = {
       fullDescription: [
         "TODO: Copy exact full description paragraphs from https://inamigosfoundation.org.in/causes/bachpanshala.",
       ],
-      imageSrc: "/images/bachpanshala-right-to-education.webp",
-      imageAlt: "InAmigos Foundation BachpanShala right to education initiative",
+      imageSrc: "/images/bachpanshala-learning.webp",
+      imageAlt: "Smiling children holding books at BachpanShala",
       href: "/causes/bachpanshala",
     },
     {
@@ -269,8 +269,8 @@ export const siteContent = {
       fullDescription: [
         "TODO: Copy exact full description paragraphs from https://inamigosfoundation.org.in/causes/udaan.",
       ],
-      imageSrc: "/images/hero-slide-udaan.webp",
-      imageAlt: "InAmigos Foundation Udaan initiative",
+      imageSrc: "/images/community-engagement.webp",
+      imageAlt: "InAmigos Foundation community outreach and empowerment",
       href: "/causes/udaan",
     },
     {
