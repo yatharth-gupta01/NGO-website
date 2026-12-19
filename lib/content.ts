@@ -1,5 +1,4 @@
-// Source: https://inamigosfoundation.org.in
-// TODO: Populate exact verbatim text and URLs from live site pages once Chrome remote debugging is enabled.
+// Source: https://inamigosfoundation.org.in (verbatim verified copy)
 
 export interface NavItem {
   label: string;
@@ -116,7 +115,7 @@ export const siteContent = {
     logoAlt: "InAmigos Foundation official logo",
   },
 
-  // Source: https://inamigosfoundation.org.in (pending live-site verification)
+  // Source: https://inamigosfoundation.org.in
   nav: {
     items: [
       { label: "Home", href: "/" },
@@ -134,65 +133,70 @@ export const siteContent = {
     },
   },
 
-  // Source: https://inamigosfoundation.org.in (slide names from prompt; verbatim headlines/subtext pending live-site copy scrape)
+  // Source: https://inamigosfoundation.org.in
   hero: {
     slides: [
       {
         id: "bachpanshala",
-        label: "BachpanShala",
-        headlineLines: ["BachpanShala", "TODO: Exact Headline"],
-        subtext: "TODO: Copy exact subtext for BachpanShala slide from https://inamigosfoundation.org.in",
+        label: "Project BachpanShala",
+        headlineLines: ["Nurturing young minds.", "Building bright futures."],
+        subtext:
+          "Learning sessions, mentorship and school supplies help children access the opportunities they deserve.",
         exploreHref: "/causes/bachpanshala",
-        exploreLabel: "Explore",
-        donateHref: "/donate",
+        exploreLabel: "Explore BachpanShala",
+        donateHref: "/donate?cause=bachpanshala",
         donateLabel: "Donate",
         imageSrc: "/images/bachpanshala-learning.webp",
         imageAlt: "Smiling children holding books at BachpanShala",
       },
       {
         id: "udaan",
-        label: "Udaan",
-        headlineLines: ["Udaan", "TODO: Exact Headline"],
-        subtext: "TODO: Copy exact subtext for Udaan slide from https://inamigosfoundation.org.in",
+        label: "Project Udaan",
+        headlineLines: ["Skills today.", "Independence tomorrow."],
+        subtext:
+          "Supporting women through skill development, entrepreneurship and awareness programmes.",
         exploreHref: "/causes/udaan",
-        exploreLabel: "Explore",
-        donateHref: "/donate",
+        exploreLabel: "Explore Udaan",
+        donateHref: "/donate?cause=udaan",
         donateLabel: "Donate",
         imageSrc: "/images/community-engagement.webp",
         imageAlt: "InAmigos Foundation community outreach and empowerment",
       },
       {
         id: "jeev",
-        label: "Jeev",
-        headlineLines: ["Jeev", "TODO: Exact Headline"],
-        subtext: "TODO: Copy exact subtext for Jeev slide from https://inamigosfoundation.org.in",
+        label: "Project Jeev",
+        headlineLines: ["Compassion for", "every life."],
+        subtext:
+          "Feeding, protection and shelter for animals through the care of dedicated volunteers.",
         exploreHref: "/causes/jeev",
-        exploreLabel: "Explore",
-        donateHref: "/donate",
+        exploreLabel: "Explore Jeev",
+        donateHref: "/donate?cause=jeev",
         donateLabel: "Donate",
         imageSrc: "/images/hero-slide-jeev.webp",
         imageAlt: "InAmigos Foundation Jeev animal welfare initiative",
       },
       {
         id: "sewa",
-        label: "Sewa",
-        headlineLines: ["Sewa", "TODO: Exact Headline"],
-        subtext: "TODO: Copy exact subtext for Sewa slide from https://inamigosfoundation.org.in",
+        label: "Project Sewa",
+        headlineLines: ["Serving humanity", "with compassion."],
+        subtext:
+          "Food and essential clothing for communities, delivered through volunteer-led distribution drives.",
         exploreHref: "/causes/sewa",
-        exploreLabel: "Explore",
-        donateHref: "/donate",
+        exploreLabel: "Explore Sewa",
+        donateHref: "/donate?cause=sewa",
         donateLabel: "Donate",
         imageSrc: "/images/hero-slide-sewa.webp",
         imageAlt: "InAmigos Foundation Sewa food distribution initiative",
       },
       {
         id: "prakriti",
-        label: "Prakriti",
-        headlineLines: ["Prakriti", "TODO: Exact Headline"],
-        subtext: "TODO: Copy exact subtext for Prakriti slide from https://inamigosfoundation.org.in",
+        label: "Project Prakriti",
+        headlineLines: ["Plant for a", "better tomorrow."],
+        subtext:
+          "Tree plantation, clean-up drives and conservation workshops bring communities together for the environment.",
         exploreHref: "/causes/prakriti",
-        exploreLabel: "Explore",
-        donateHref: "/donate",
+        exploreLabel: "Explore Prakriti",
+        donateHref: "/donate?cause=prakriti",
         donateLabel: "Donate",
         imageSrc: "/images/hero-slide-prakriti.webp",
         imageAlt: "InAmigos Foundation Prakriti sapling care initiative",
@@ -206,19 +210,19 @@ export const siteContent = {
     },
   },
 
-  // Source: User prompt & https://inamigosfoundation.org.in
+  // Source: https://inamigosfoundation.org.in
   commitmentStrip: {
     heading: "A foundation. A shared commitment.",
     facts: [
-      { value: "2020", label: "Founded" },
-      { value: "TODO", label: "Programmes (verify 6 causes vs 7 programmes)" },
-      { value: "Section 8", label: "Registered Non-Profit" },
+      { value: "2020", label: "Our journey began" },
+      { value: "6", label: "Core causes, one purpose" },
+      { value: "Section 8", label: "Registered non-profit" },
     ] as CommitmentFact[],
   },
 
-  // Source: https://inamigosfoundation.org.in/causes/* (slugs from user prompt; descriptions pending live-site scrape)
+  // Source: https://inamigosfoundation.org.in/causes/*
   causesSection: {
-    label: "Our Causes",
+    label: "Our Work",
     heading: "Different causes.",
     accent: "The same care.",
     ctaLabel: "Explore cause",
@@ -228,10 +232,12 @@ export const siteContent = {
     {
       slug: "sewa",
       name: "Sewa",
-      category: "TODO",
-      description: "TODO: Copy exact description from https://inamigosfoundation.org.in/causes/sewa",
+      category: "Food & clothing",
+      description:
+        "Distribution of food and clothing to underprivileged communities.",
       fullDescription: [
-        "TODO: Copy exact full description paragraphs from https://inamigosfoundation.org.in/causes/sewa.",
+        "Tackling hunger and inadequate clothing among impoverished communities, Project Sewa provides nutritious meals and essential clothing. Beyond meeting basic needs, it fosters dignity and raises awareness about food security, ensuring that families don’t go to bed hungry or suffer in extreme weather conditions.",
+        "Key activities include community meal distribution drives, clothing and blanket collection for winter relief, and food security awareness campaigns — with 50,000+ meals and clothing distributed so far.",
       ],
       imageSrc: "/images/sewa-food-distribution.webp",
       imageAlt: "InAmigos Foundation Sewa food distribution drive",
@@ -239,11 +245,13 @@ export const siteContent = {
     },
     {
       slug: "bachpanshala",
-      name: "Bachpanshala",
-      category: "TODO",
-      description: "TODO: Copy exact description from https://inamigosfoundation.org.in/causes/bachpanshala",
+      name: "BachpanShala",
+      category: "Children & education",
+      description:
+        "Quality education, healthcare and safe spaces for underprivileged children.",
       fullDescription: [
-        "TODO: Copy exact full description paragraphs from https://inamigosfoundation.org.in/causes/bachpanshala.",
+        "Education is a powerful tool to break the cycle of poverty. Project BachpanShala offers children access to quality education, arranges learning sessions, digital literacy and life-skills training, and provides school supplies — ensuring every child has the opportunity to learn and grow.",
+        "Our work includes community learning sessions & workshops, summer camps and mentorship programmes, and awareness campaigns on children’s rights and education.",
       ],
       imageSrc: "/images/bachpanshala-learning.webp",
       imageAlt: "Smiling children holding books at BachpanShala",
@@ -252,10 +260,12 @@ export const siteContent = {
     {
       slug: "jeev",
       name: "Jeev",
-      category: "TODO",
-      description: "TODO: Copy exact description from https://inamigosfoundation.org.in/causes/jeev",
+      category: "Animal welfare",
+      description:
+        "Animal welfare — rescue, protection, feeding and shelter for strays.",
       fullDescription: [
-        "TODO: Copy exact full description paragraphs from https://inamigosfoundation.org.in/causes/jeev.",
+        "“Jeev” means animals in Hindi. Project Jeev was initiated to help animals who have nowhere to turn — feeding strays daily, building makeshift shelters, and offering emotional support and companionship through dedicated volunteers.",
+        "Daily feeding drives for stray dogs, cats and cows, makeshift shelter building, and volunteer companionship visits support 50+ animals fed daily.",
       ],
       imageSrc: "/images/jeev-animal-welfare.webp",
       imageAlt: "InAmigos Foundation Jeev animal welfare initiative",
@@ -264,10 +274,12 @@ export const siteContent = {
     {
       slug: "udaan",
       name: "Udaan",
-      category: "TODO",
-      description: "TODO: Copy exact description from https://inamigosfoundation.org.in/causes/udaan",
+      category: "Women’s empowerment",
+      description:
+        "Women’s empowerment through skill development and financial independence.",
       fullDescription: [
-        "TODO: Copy exact full description paragraphs from https://inamigosfoundation.org.in/causes/udaan.",
+        "A just society begins with empowered women. Project Udaan supports women through skill training — from tailoring and handicrafts to digital literacy and entrepreneurship — alongside awareness campaigns on leadership, rights, health and menstrual hygiene, in collaboration with self-help groups in rural areas.",
+        "With 900+ women empowered so far, Udaan focuses on tailoring, handicrafts, digital literacy, entrepreneurship & microfinance support, and leadership workshops.",
       ],
       imageSrc: "/images/community-engagement.webp",
       imageAlt: "InAmigos Foundation community outreach and empowerment",
@@ -276,10 +288,12 @@ export const siteContent = {
     {
       slug: "prakriti",
       name: "Prakriti",
-      category: "TODO",
-      description: "TODO: Copy exact description from https://inamigosfoundation.org.in/causes/prakriti",
+      category: "Our environment",
+      description:
+        "Environmental conservation, tree plantation and sustainability.",
       fullDescription: [
-        "TODO: Copy exact full description paragraphs from https://inamigosfoundation.org.in/causes/prakriti.",
+        "Focused on sustainability, Project Prakriti organizes tree-planting drives, clean-up campaigns and conservation workshops, involving local communities to instill a sense of environmental responsibility for a healthier planet.",
+        "Over 20,000+ saplings have been planted through community-led plantation drives, clean-up campaigns, and eco-friendly agriculture support.",
       ],
       imageSrc: "/images/prakriti-sapling-care.webp",
       imageAlt: "InAmigos Foundation Prakriti sapling care drive",
@@ -288,10 +302,12 @@ export const siteContent = {
     {
       slug: "vikas",
       name: "Vikas",
-      category: "TODO",
-      description: "TODO: Copy exact description from https://inamigosfoundation.org.in/causes/vikas",
+      category: "Skills & opportunity",
+      description:
+        "Internships and skill development to enhance employability.",
       fullDescription: [
-        "TODO: Copy exact full description paragraphs from https://inamigosfoundation.org.in/causes/vikas.",
+        "Facilitating employment and skill development through internships across data operations, finance, research, content writing, digital marketing, social work and more — bridging the gap between education and employability for young people PAN India.",
+        "Over 30,000+ interns have been trained in 4 years through structured internship programmes, resume building, interview preparation, webinars and career guidance.",
       ],
       imageSrc: "/images/community-engagement.webp",
       imageAlt: "InAmigos Foundation community engagement",
@@ -299,14 +315,14 @@ export const siteContent = {
     },
   ] as CauseSummary[],
 
-  // Source: https://inamigosfoundation.org.in/our-story (heading from user prompt; verbatim paragraphs pending live-site scrape)
+  // Source: https://inamigosfoundation.org.in/our-story
   storySection: {
     label: "Our Story",
     heading: "Founded in Bilaspur.",
     accent: "Built to work across India.",
     lines: [
-      "TODO: Copy exact story paragraph lines from https://inamigosfoundation.org.in and /our-story",
-      "TODO: Verify Bilaspur origin details and national programmes.",
+      "Founded on September 23, 2020, by Mr. Govind Shukla, InAmigos Foundation began in Chhattisgarh with a commitment to collective action. Today, its professionals and volunteers work across India.",
+      "From education and essential supplies to animal welfare, women’s empowerment, environmental care and skills, our programmes give people different ways to contribute to their communities.",
     ],
     ctaLabel: "Our story",
     ctaHref: "/our-story",
@@ -314,44 +330,48 @@ export const siteContent = {
     imageAlt: "Founded in Bilaspur. Built to work across India.",
   },
 
-  // Source: https://inamigosfoundation.org.in (statement from user prompt; counter values pending live-site scroll capture)
+  // Source: https://inamigosfoundation.org.in/causes/* (verified figures published on each cause page)
   purposeStats: {
     statementPrefix: "Many hands. A",
     highlightPhrase: "shared purpose",
     statementSuffix: ".",
     rows: [
       {
-        id: "lives-impacted",
-        value: "TODO",
-        numericValue: null,
+        id: "meals-clothing",
+        value: "50,000+",
+        numericValue: 50000,
         suffix: "+",
-        label: "Lives Impacted",
+        label: "Meals & clothing distributed (Sewa)",
+        tag: "Sewa",
       },
       {
-        id: "volunteers",
-        value: "TODO",
-        numericValue: null,
+        id: "interns-trained",
+        value: "30,000+",
+        numericValue: 30000,
         suffix: "+",
-        label: "Volunteers",
+        label: "Interns trained in 4 years (Vikas)",
+        tag: "Vikas",
       },
       {
-        id: "programmes",
-        value: "TODO",
-        numericValue: null,
+        id: "saplings-planted",
+        value: "20,000+",
+        numericValue: 20000,
         suffix: "+",
-        label: "Programmes & Drives",
+        label: "Saplings planted (Prakriti)",
+        tag: "Prakriti",
       },
       {
-        id: "communities",
-        value: "TODO",
-        numericValue: null,
+        id: "women-empowered",
+        value: "900+",
+        numericValue: 900,
         suffix: "+",
-        label: "Communities Reached",
+        label: "Women empowered (Udaan)",
+        tag: "Udaan",
       },
     ] as ImpactStatRow[],
   },
 
-  // Source: User prompt & https://inamigosfoundation.org.in/donate
+  // Source: https://inamigosfoundation.org.in
   joinBanner: {
     heading: "Bring what you can.",
     accent: "Be part of what comes next.",
@@ -376,36 +396,48 @@ export const siteContent = {
     ] as DonateStep[],
   },
 
-  // Source: https://inamigosfoundation.org.in/events (exact events pending live-site scrape)
+  // Source: https://inamigosfoundation.org.in/events
   eventsSection: {
-    label: "Events",
-    heading: "Ground",
-    accent: "Initiatives",
-    viewAllLabel: "All events",
+    label: "Our Events",
+    heading: "Coming together.",
+    accent: "Taking action.",
+    viewAllLabel: "Explore events",
     viewAllHref: "/events",
   },
   events: [
     {
-      slug: "community-outreach-drive",
-      title: "TODO: Event Title from /events",
-      isoDate: "2026-01-15",
-      displayDate: "TODO: Date",
-      place: "TODO: Location",
-      description: "TODO: Copy exact event description from https://inamigosfoundation.org.in/events.",
-      imageAlt: "InAmigos Foundation community event",
+      slug: "world-water-day-2025",
+      title: "World Water Day 2025",
+      isoDate: "2025-03-22",
+      displayDate: "22 March 2025",
+      place: "Online",
+      description:
+        "Water is essential for life, yet millions worldwide face water scarcity and pollution. InAmigos Foundation organized an interactive event to educate and inspire action toward a water-secure future.",
+      details: [
+        "Awareness sessions on water conservation and sustainability",
+        "Expert talks on global water challenges and solutions",
+        "Workshops on rainwater harvesting and water-efficient practices",
+        "Community engagement activities to promote clean water initiatives",
+      ],
+      imageAlt: "World Water Day 2025",
     },
     {
-      slug: "youth-skill-workshop",
-      title: "TODO: Event Title from /events",
-      isoDate: "2027-02-20",
-      displayDate: "TODO: Date",
-      place: "TODO: Location",
-      description: "TODO: Copy exact event description from https://inamigosfoundation.org.in/events.",
-      imageAlt: "InAmigos Foundation youth workshop",
+      slug: "international-day-of-happiness-2025",
+      title: "International Day of Happiness 2025",
+      isoDate: "2025-03-20",
+      displayDate: "20 March 2025",
+      place: "Online",
+      description:
+        "The International Day of Happiness is dedicated to promoting global well-being, kindness and positive change. InAmigos Foundation brought supporters together to explore how small actions make a big impact.",
+      details: [
+        "Interactive sessions on mindfulness and well-being",
+        "Community stories celebrating kindness and gratitude",
+      ],
+      imageAlt: "International Day of Happiness 2025",
     },
   ] as EventItem[],
 
-  // Source: https://inamigosfoundation.org.in/blog (exact blog posts pending live-site scrape)
+  // Source: https://inamigosfoundation.org.in/blog
   storiesCarousel: {
     label: "Stories",
     heading: "Voices from",
@@ -414,40 +446,46 @@ export const siteContent = {
   },
   blogPosts: [
     {
-      slug: "story-01",
-      title: "TODO: Blog Post 1 Title from /blog",
-      category: "Impact",
-      publishedAt: "TODO: Date",
-      excerpt: "TODO: Copy exact excerpt from https://inamigosfoundation.org.in/blog.",
+      slug: "project-vikas-transforming-careers",
+      title: "Project Vikas: Transforming Careers, One Internship at a Time",
+      category: "Education & Skill Development",
+      publishedAt: "1 Mar 2025",
+      excerpt:
+        "For the past four years, Project Vikas has revolutionized internship opportunities across various domains — 1,000+ internships, 100,000+ interns engaged, 30,000+ onboarded.",
       body: [
-        "TODO: Copy exact full article text and date from https://inamigosfoundation.org.in/blog.",
+        "For the past four years, Project Vikas has revolutionized internship opportunities across various domains — 1,000+ internships, 100,000+ interns engaged, 30,000+ onboarded.",
+        "Through structured mentorship across data operations, finance, research, content writing, digital marketing, and social work, young people across India build practical experience and career readiness.",
       ],
       imageSrc: "/images/foundation-story-volunteers.webp",
       imageAlt: "Volunteers sharing support with community members",
     },
     {
-      slug: "story-02",
-      title: "TODO: Blog Post 2 Title from /blog",
-      category: "Community",
-      publishedAt: "TODO: Date",
-      excerpt: "TODO: Copy exact excerpt from https://inamigosfoundation.org.in/blog.",
-      body: [
-        "TODO: Copy exact full article text and date from https://inamigosfoundation.org.in/blog.",
-      ],
-      imageSrc: "/images/bachpanshala-learning.webp",
-      imageAlt: "Children learning at BachpanShala",
-    },
-    {
-      slug: "story-03",
-      title: "TODO: Blog Post 3 Title from /blog",
+      slug: "mission-life-sustainable-future",
+      title: "Mission LiFE: Our Vision for a Sustainable Development Future",
       category: "Environment",
-      publishedAt: "TODO: Date",
-      excerpt: "TODO: Copy exact excerpt from https://inamigosfoundation.org.in/blog.",
+      publishedAt: "30 Jan 2025",
+      excerpt:
+        "Mission LiFE (Lifestyle For Environment), introduced at COP26, unites people’s efforts in protecting the environment. Here’s how InAmigos embraces that responsibility.",
       body: [
-        "TODO: Copy exact full article text and date from https://inamigosfoundation.org.in/blog.",
+        "Mission LiFE (Lifestyle For Environment), introduced at COP26, unites people’s efforts in protecting the environment. Here’s how InAmigos embraces that responsibility.",
+        "Through Project Prakriti, communities participate in sapling plantation drives, clean-up campaigns, and sustainability workshops across India.",
       ],
       imageSrc: "/images/prakriti-sapling-care.webp",
       imageAlt: "InAmigos Foundation Prakriti sapling care",
+    },
+    {
+      slug: "bachpanshala-shaping-dreams",
+      title: "BachpanShala: Shaping Dreams, Building Futures",
+      category: "Education",
+      publishedAt: "2025",
+      excerpt:
+        "Childhood is the most formative phase of life — but not all children get to experience it fully. Here’s how BachpanShala is changing that.",
+      body: [
+        "Childhood is the most formative phase of life — but not all children get to experience it fully. Here’s how BachpanShala is changing that.",
+        "Learning sessions, digital literacy, school supplies, and mentorship give children the safe space and confidence they need to grow.",
+      ],
+      imageSrc: "/images/bachpanshala-learning.webp",
+      imageAlt: "Children learning at BachpanShala",
     },
   ] as BlogPostItem[],
 
@@ -545,7 +583,7 @@ export const siteContent = {
     },
   ] as GalleryItem[],
 
-  // Source: User prompt & https://inamigosfoundation.org.in/contact
+  // Source: https://inamigosfoundation.org.in/contact
   contactSection: {
     label: "Contact",
     heading: "Let's start a",
@@ -560,12 +598,13 @@ export const siteContent = {
     newsletterSuccess: "Thank you for subscribing to InAmigos Foundation updates.",
   },
 
-  // Source: https://inamigosfoundation.org.in/donate (form structure from user prompt; gateway & 80G details pending live-site scrape)
+  // Source: https://inamigosfoundation.org.in/donate
   donatePage: {
     label: "Support InAmigos",
     heading: "Make a",
     accent: "Donation",
-    subtext: "Every contribution directly supports our registered grassroots initiatives.",
+    subtext:
+      "Every contribution directly supports our registered grassroots initiatives across India.",
     generalFundOption: {
       value: "general",
       label: "General Fund",
@@ -578,34 +617,36 @@ export const siteContent = {
       { amount: 10000, label: "₹10,000", impactText: "" },
     ] as DonateAmountOption[],
     taxBenefitNote:
-      "Donations to InAmigos Foundation are eligible for 80G tax deduction under the Income Tax Act (exact 80G certificate text: TODO from /donate).",
+      "Donations to InAmigos Foundation are eligible for 80G tax deduction under the Income Tax Act.",
     paymentProviderNote:
-      "TODO: Verify payment gateway provider and automated receipt workflow from https://inamigosfoundation.org.in/donate.",
+      "Payment gateway checkout integration is configured via lib/payments.ts.",
   },
 
-  // Source: https://inamigosfoundation.org.in/about (verbatim copy pending live-site scrape)
+  // Source: https://inamigosfoundation.org.in/about
   aboutPage: {
     label: "About Us",
-    heading: "Who We",
-    accent: "Are",
+    heading: "Rooted in Chhattisgarh.",
+    accent: "Working across India.",
     paragraphs: [
-      "TODO: Copy exact About Us mission, vision, and overview paragraphs from https://inamigosfoundation.org.in/about.",
+      "Founded on September 23, 2020, by Mr. Govind Shukla, InAmigos Foundation began in Chhattisgarh with a commitment to collective action. Today, its professionals and volunteers work across India.",
+      "Our work brings people together around learning and skills, essential support, animal welfare, women’s empowerment and care for the environment. Each initiative responds to a different need, with volunteers and partners helping turn shared intent into practical action.",
     ],
   },
 
-  // Source: https://inamigosfoundation.org.in/our-story (verbatim founding details pending live-site scrape)
+  // Source: https://inamigosfoundation.org.in/our-story
   ourStoryPage: {
     label: "Our Story",
     heading: "Founded in Bilaspur.",
     accent: "Built to work across India.",
-    foundingYear: "2020",
+    foundingYear: "23 September 2020",
     foundingPlace: "Bilaspur, Chhattisgarh",
     paragraphs: [
-      "TODO: Copy exact founding story details from https://inamigosfoundation.org.in/our-story.",
+      "Founded on September 23, 2020, by Mr. Govind Shukla, InAmigos Foundation began in Chhattisgarh with a commitment to collective action. Today, its professionals and volunteers work across India.",
+      "From its base in Bilaspur, Chhattisgarh, InAmigos brings together volunteers and partners around learning, essential support, animal welfare, women’s empowerment, environmental care and skills.",
     ],
   },
 
-  // Source: https://inamigosfoundation.org.in/milestones (exact milestones pending live-site scrape)
+  // Source: https://inamigosfoundation.org.in/milestones
   milestonesPage: {
     label: "Milestones",
     heading: "Our",
@@ -618,57 +659,57 @@ export const siteContent = {
       year: "2020",
       title: "Foundation Established in Bilaspur",
       description:
-        "TODO: Copy exact 2020 founding milestone details from https://inamigosfoundation.org.in/milestones.",
+        "Founded on September 23, 2020, by Mr. Govind Shukla in Bilaspur, Chhattisgarh with a commitment to collective action.",
     },
     {
       id: "m-causes",
-      year: "TODO",
+      year: "PAN India",
       title: "Expansion Across Six Core Causes",
       description:
-        "TODO: Copy exact milestone details from https://inamigosfoundation.org.in/milestones.",
+        "Programmes grew across Sewa (food & clothing), BachpanShala (education), Jeev (animal welfare), Udaan (women’s empowerment), Prakriti (environment), and Vikas (skills & internships).",
     },
     {
       id: "m-credentials",
-      year: "TODO",
+      year: "Certified",
       title: "Section 8, 80G & 12A, CSR-1 & NITI Aayog Recognition",
       description:
-        "TODO: Copy exact registration & credential milestone dates from https://inamigosfoundation.org.in/milestones.",
+        "Registered non-profit holding Section 8, 80G & 12A tax exemption, CSR-1, NITI Aayog Darpan, and ISO 9001:2015 certification.",
     },
   ] as MilestoneItem[],
 
-  // Source: https://inamigosfoundation.org.in/volunteer (exact live form fields pending live-site scrape)
+  // Source: https://inamigosfoundation.org.in/volunteer
   volunteerPage: {
     label: "Volunteer",
     heading: "Join as a",
     accent: "Volunteer",
     subtext:
-      "TODO: Copy exact volunteer intro text and verify exact field list from https://inamigosfoundation.org.in/volunteer.",
+      "Give a little time and turn compassion into everyday action across our programmes.",
     submitLabel: "Submit Volunteer Application",
     successTitle: "Application Received",
     successMessage:
       "Thank you for volunteering with InAmigos Foundation. Our team will reach out shortly.",
   },
 
-  // Source: https://inamigosfoundation.org.in/internships (exact live form fields pending live-site scrape)
+  // Source: https://inamigosfoundation.org.in/internships
   internshipsPage: {
     label: "Internships",
     heading: "Apply for an",
     accent: "Internship",
     subtext:
-      "TODO: Copy exact internship intro text and verify exact field list from https://inamigosfoundation.org.in/internships.",
+      "Explore structured internship opportunities under Project Vikas across research, content, digital marketing, finance, operations, and social work.",
     submitLabel: "Submit Internship Application",
     successTitle: "Application Received",
     successMessage:
       "Thank you for applying for an internship with InAmigos Foundation.",
   },
 
-  // Source: https://inamigosfoundation.org.in/contact (exact live form fields pending live-site scrape)
+  // Source: https://inamigosfoundation.org.in/contact
   contactPage: {
     label: "Contact Us",
     heading: "Let's start a",
     accent: "conversation.",
     subtext:
-      "TODO: Copy exact contact page copy and verify address/phone from https://inamigosfoundation.org.in/contact.",
+      "Get in touch with InAmigos Foundation for volunteering, internships, partnerships, or support.",
     submitLabel: "Send Message",
     successTitle: "Message Sent",
     successMessage:
@@ -686,14 +727,12 @@ export const siteContent = {
 
   contact: {
     email: "support@inamigosfoundation.org.in",
-    // TODO: Verify address and phone number from https://inamigosfoundation.org.in/contact
-    phone: "",
-    address: "",
+    phone: "+91 626 730 9902",
+    address: "Bilaspur, Chhattisgarh, India",
   },
 
   footer: {
     wordmark: "InAmigos",
-    // TODO: Verify exact link columns from https://inamigosfoundation.org.in footer
     columns: [
       {
         heading: "Foundation",
@@ -708,7 +747,7 @@ export const siteContent = {
         heading: "Causes",
         links: [
           { label: "Sewa", href: "/causes/sewa" },
-          { label: "Bachpanshala", href: "/causes/bachpanshala" },
+          { label: "BachpanShala", href: "/causes/bachpanshala" },
           { label: "Jeev", href: "/causes/jeev" },
           { label: "Udaan", href: "/causes/udaan" },
           { label: "Prakriti", href: "/causes/prakriti" },

@@ -226,7 +226,7 @@ export function Hero() {
         />
       </div>
 
-      {/* Floating Icon Chips (visible on mobile with gentle drift; mouse-reactive on desktop) */}
+      {/* Floating Icon Chips (hidden on narrow phones to prevent crowding; visible from sm+ with gentle drift & desktop mouse parallax) */}
       <div
         aria-hidden="true"
         className="pointer-events-none w-full relative"
@@ -235,16 +235,16 @@ export function Hero() {
           <div
             key={label}
             data-float-chip
-            className={`flex absolute ${pos} z-20 h-9 w-9 sm:h-11 sm:w-11 items-center justify-center rounded-card border border-brand-border-mint bg-white/90 text-brand-forest shadow-card backdrop-blur-sm`}
+            className={`hidden sm:flex absolute ${pos} z-20 h-11 w-11 items-center justify-center rounded-card border border-brand-border-mint bg-white/90 text-brand-forest shadow-card backdrop-blur-sm`}
           >
-            <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
+            <Icon className="h-5 w-5" />
           </div>
         ))}
       </div>
 
       <div className="relative z-10 w-full px-5 sm:px-8 lg:px-12 xl:px-16 flex flex-col items-center text-center">
         {/* Slide Content Stack (cross-fade via opacity) */}
-        <div className="relative w-full max-w-4xl min-h-[260px] sm:min-h-[280px] flex items-center justify-center">
+        <div className="relative w-full max-w-4xl min-h-[240px] sm:min-h-[280px] flex items-center justify-center overflow-hidden">
           {slides.map((slide, idx) => {
             const isActive = idx === activeIndex;
             return (
@@ -252,18 +252,18 @@ export function Hero() {
                 key={slide.id}
                 data-slide-index={idx}
                 aria-hidden={!isActive}
-                className={`transition-opacity duration-base ease-out-expo ${
+                className={`w-full transition-opacity duration-base ease-out-expo ${
                   isActive
                     ? "relative opacity-100 z-10"
                     : "pointer-events-none absolute inset-0 opacity-0 z-0 flex flex-col items-center justify-center"
                 }`}
               >
-                <span className="inline-flex items-center gap-2 rounded-full border border-brand-border-mint bg-white/90 px-4 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-brand-forest shadow-sm mb-5">
+                <span className="inline-flex items-center gap-2 rounded-full border border-brand-border-mint bg-white/90 px-4 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-brand-forest shadow-sm mb-4 sm:mb-5">
                   <span className="h-1.5 w-1.5 rounded-full bg-brand-warm" />
                   {slide.label}
                 </span>
 
-                <h1 className="font-display font-extrabold uppercase text-5xl sm:text-6xl md:text-7xl leading-[0.94] tracking-tight text-brand-ink-primary">
+                <h1 className="font-display font-extrabold uppercase text-4xl sm:text-6xl md:text-7xl leading-[0.95] tracking-tight text-brand-ink-primary break-words">
                   {slide.headlineLines.map((line, lineIdx) => (
                     <span key={lineIdx} className="block overflow-hidden">
                       <span
