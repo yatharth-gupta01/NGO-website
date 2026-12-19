@@ -103,15 +103,31 @@ export function PurposeStats() {
     <section
       ref={sectionRef}
       aria-label={`${statementPrefix} ${highlightPhrase}${statementSuffix}`}
-      className="relative py-20 md:py-28 bg-brand-base"
+      className="relative py-24 md:py-32 bg-[#0B3B24] text-white overflow-hidden"
     >
-      <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
+      {/* Ambient emerald & warm mesh glows */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(52,211,153,0.22)_0%,transparent_45%),radial-gradient(circle_at_80%_75%,rgba(234,122,46,0.18)_0%,transparent_42%)]"
+      />
+
+      {/* 3D Spinning CSS Orbital Rings */}
+      <div
+        aria-hidden="true"
+        style={{ perspective: "900px" }}
+        className="pointer-events-none absolute inset-x-0 top-10 flex items-center justify-center"
+      >
+        <div className="h-[340px] w-[340px] sm:h-[460px] sm:w-[460px] rounded-full border border-emerald-400/30 animate-orbit-3d" />
+        <div className="absolute h-[260px] w-[260px] sm:h-[360px] sm:w-[360px] rounded-full border border-orange-300/25 animate-orbit-3d-reverse" />
+      </div>
+
+      <div className="relative z-10 w-full px-5 sm:px-8 lg:px-12 xl:px-16">
         {/* Word-by-word editorial statement */}
         <div
           data-statement
           className="mx-auto max-w-4xl text-center"
         >
-          <p className="font-display font-bold uppercase text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.04] tracking-tight text-brand-ink-primary">
+          <p className="font-display font-bold uppercase text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.06] tracking-tight text-white">
             {prefixWords.map((word, idx) => (
               <span
                 key={`${word}-${idx}`}
@@ -130,7 +146,7 @@ export function PurposeStats() {
           </p>
         </div>
 
-        {/* Stat Rows (only rendered for verified non-TODO values) */}
+        {/* Stat Rows (dark-glass contrast band) */}
         {visibleRows.length > 0 && (
           <div className="mt-16 md:mt-20">
             {visibleRows.map((row) => (
@@ -138,7 +154,7 @@ export function PurposeStats() {
                 <div
                   data-stat-divider
                   aria-hidden="true"
-                  className="absolute inset-x-0 top-0 h-px origin-left bg-brand-border-subtle"
+                  className="absolute inset-x-0 top-0 h-px origin-left bg-emerald-300/25"
                 />
 
                 <div className="grid grid-cols-1 md:grid-cols-12 items-baseline gap-3 md:gap-6">
@@ -147,18 +163,18 @@ export function PurposeStats() {
                       data-stat-number
                       data-target={row.numericValue ?? 0}
                       data-suffix={row.suffix}
-                      className="font-display text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight text-brand-warm tabular-nums"
+                      className="font-display text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight text-[#FB923C] tabular-nums"
                     >
                       {row.value}
                     </span>
                     {row.tag && (
-                      <span className="rounded-full border border-brand-border-mint bg-brand-mint-wash px-3 py-0.5 text-xs font-semibold text-brand-forest">
+                      <span className="rounded-full border border-emerald-400/35 bg-emerald-400/15 px-3 py-0.5 text-xs font-semibold text-emerald-200">
                         {row.tag}
                       </span>
                     )}
                   </div>
 
-                  <p className="md:col-span-7 text-sm sm:text-base font-medium uppercase tracking-[0.08em] text-brand-ink-body md:text-right">
+                  <p className="md:col-span-7 text-sm sm:text-base font-medium uppercase tracking-[0.08em] text-emerald-50/85 md:text-right">
                     {row.label}
                   </p>
                 </div>
@@ -166,7 +182,7 @@ export function PurposeStats() {
             ))}
             <div
               aria-hidden="true"
-              className="h-px w-full bg-brand-border-subtle"
+              className="h-px w-full bg-emerald-300/25"
             />
           </div>
         )}

@@ -18,8 +18,8 @@ interface Tilt3DProps {
  */
 export function Tilt3D({
   children,
-  maxTilt = 7,
-  perspective = 1000,
+  maxTilt = 10,
+  perspective = 900,
   glare = true,
   className = "",
 }: Tilt3DProps) {
@@ -68,12 +68,12 @@ export function Tilt3D({
 
             rotX(-py * maxTilt * 2);
             rotY(px * maxTilt * 2);
-            scaleTo(1.018);
+            scaleTo(1.03);
 
             if (glareX && glareY && glareOpacity) {
-              glareX(px * 45);
-              glareY(py * 45);
-              glareOpacity(0.28);
+              glareX(px * 55);
+              glareY(py * 55);
+              glareOpacity(0.36);
             }
           };
 

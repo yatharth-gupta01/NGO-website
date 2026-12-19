@@ -64,16 +64,22 @@ export function StoriesCarousel() {
           </div>
         </div>
 
-        {/* Slide Track */}
-        <div className="mt-10 overflow-hidden">
+        {/* 3D Perspective Slide Track */}
+        <div style={{ perspective: "1200px" }} className="mt-10 overflow-hidden">
           <div
             className="flex transition-transform duration-slow ease-out-expo will-change-transform"
             style={{ transform: `translateX(-${activeIndex * 100}%)` }}
           >
-            {blogPosts.map((post) => (
+            {blogPosts.map((post, idx) => {
+              const isActive = idx === activeIndex;
+              const rotateY = idx < activeIndex ? 10 : idx > activeIndex ? -10 : 0;
+              return (
               <article
                 key={post.slug}
-                className="w-full shrink-0 pr-0"
+                style={{
+                  transform: `rotateY(${rotateY}deg) scale(${isActive ? 1 : 0.94})`,
+                }}
+                className="w-full shrink-0 pr-0 transition-transform duration-slow ease-out-expo will-change-transform"
               >
                 <Link
                   href={`/blog/${post.slug}`}
@@ -121,7 +127,8 @@ export function StoriesCarousel() {
                   </div>
                 </Link>
               </article>
-            ))}
+              );
+            })}
           </div>
         </div>
 

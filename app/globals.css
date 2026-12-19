@@ -50,6 +50,45 @@ body {
   will-change: transform;
 }
 
+@keyframes orbitSpin3D {
+  0% {
+    transform: rotateX(68deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(68deg) rotateZ(360deg);
+  }
+}
+
+.animate-orbit-3d {
+  animation: orbitSpin3D 18s linear infinite;
+  will-change: transform;
+}
+
+.animate-orbit-3d-reverse {
+  animation: orbitSpin3D 24s linear infinite reverse;
+  will-change: transform;
+}
+
+@keyframes marqueeSlide {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeSlide 26s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

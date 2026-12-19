@@ -29,6 +29,13 @@ const floatingIcons = [
   { Icon: Leaf, label: "Environment", pos: "bottom-20 right-6 md:right-14" },
 ];
 
+const floatingStats = [
+  { value: "50K+", label: "Meals & Clothes", pos: "top-6 -left-3 lg:-left-10", tilt: "-rotate-6" },
+  { value: "30K+", label: "Interns Trained", pos: "top-10 -right-3 lg:-right-10", tilt: "rotate-6" },
+  { value: "20K+", label: "Saplings Planted", pos: "bottom-8 -left-3 lg:-left-8", tilt: "rotate-3" },
+  { value: "900+", label: "Women Empowered", pos: "bottom-12 -right-3 lg:-right-8", tilt: "-rotate-3" },
+];
+
 export function Hero() {
   const slides = siteContent.hero.slides;
   const [activeIndex, setActiveIndex] = useState(0);
@@ -101,7 +108,7 @@ export function Hero() {
 
         gsap.fromTo(
           mediaFrameRef.current,
-          { rotateX: 14, scale: 0.96, yPercent: 0 },
+          { rotateX: 18, scale: 0.94, yPercent: 0 },
           {
             rotateX: 0,
             scale: isDesktop ? 1.18 : 1.12,
@@ -205,7 +212,7 @@ export function Hero() {
         }
         touchStartX.current = null;
       }}
-      className="relative z-10 min-h-[92vh] md:min-h-screen overflow-hidden bg-gradient-to-b from-brand-mint-wash/70 via-brand-base to-brand-mint-wash/40 pt-28 md:pt-32 pb-16"
+      className="relative z-10 min-h-[92vh] md:min-h-screen overflow-hidden bg-[radial-gradient(circle_at_15%_15%,rgba(167,243,208,0.55)_0%,transparent_42%),radial-gradient(circle_at_85%_25%,rgba(234,122,46,0.16)_0%,transparent_38%),radial-gradient(circle_at_50%_80%,rgba(52,211,153,0.22)_0%,transparent_50%),linear-gradient(180deg,#ECFDF5_0%,#FFFFFF_55%,#ECFDF5_100%)] pt-28 md:pt-32 pb-16"
     >
       {/* Concentric Ripple Circles Behind Headline */}
       <div
@@ -353,15 +360,32 @@ export function Hero() {
           </button>
         </div>
 
-        {/* Expanding 3D Hero Photo Frame (rotates flat & scales up on scroll on desktop >= 768px) */}
+        {/* Expanding 3D Hero Photo Frame with orbiting 3D impact cards */}
         <div
           style={{ perspective: "1400px" }}
-          className="mt-10 w-full max-w-[1440px]"
+          className="relative mt-10 w-full max-w-[1440px]"
         >
+          {/* Floating 3D Orbiting Impact Cards (desktop/tablet) */}
+          {floatingStats.map((stat) => (
+            <div
+              key={stat.label}
+              data-float-chip
+              aria-hidden="true"
+              className={`hidden md:flex flex-col items-start absolute ${stat.pos} ${stat.tilt} z-30 rounded-card border border-brand-border-mint bg-white/95 px-4 py-3 shadow-[0_20px_40px_-12px_rgba(11,59,36,0.22)]`}
+            >
+              <span className="font-display text-2xl lg:text-3xl font-extrabold leading-none text-brand-warm">
+                {stat.value}
+              </span>
+              <span className="mt-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-brand-ink-primary">
+                {stat.label}
+              </span>
+            </div>
+          ))}
+
           <div
             ref={mediaFrameRef}
             style={{ transformStyle: "preserve-3d" }}
-            className="w-full aspect-[16/9] rounded-frame overflow-hidden border border-brand-border-mint bg-brand-sage-tint shadow-card-hover relative will-change-transform"
+            className="w-full aspect-[16/9] rounded-frame overflow-hidden border border-brand-border-mint bg-brand-sage-tint shadow-[0_30px_70px_-18px_rgba(11,59,36,0.28)] relative will-change-transform"
           >
             {slides.map((slide, idx) => (
               <div
