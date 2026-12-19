@@ -35,23 +35,29 @@ export function CauseHero({ cause }: CauseHeroProps) {
         }
       });
 
-      // Same scale-up + pin hero motion as Home on desktop (>= 768px)
+      // Same 3D flatten + scale-up + pin hero motion as Home on desktop (>= 768px)
       mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
         if (!sectionRef.current || !mediaFrameRef.current) return;
 
-        gsap.to(mediaFrameRef.current, {
-          scale: 1.18,
-          yPercent: -6,
-          ease: "none",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top top",
-            end: "+=80%",
-            pin: true,
-            scrub: 0.6,
-            anticipatePin: 1,
-          },
-        });
+        gsap.fromTo(
+          mediaFrameRef.current,
+          { rotateX: 12, scale: 0.98, yPercent: 0 },
+          {
+            rotateX: 0,
+            scale: 1.18,
+            yPercent: -6,
+            ease: "none",
+            transformOrigin: "center top",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top top",
+              end: "+=80%",
+              pin: true,
+              scrub: 0.6,
+              anticipatePin: 1,
+            },
+          }
+        );
       });
     },
     { scope: sectionRef }
@@ -88,30 +94,33 @@ export function CauseHero({ cause }: CauseHeroProps) {
           </Button>
         </div>
 
-        <div
-          ref={mediaFrameRef}
-          className="mt-10 w-full max-w-5xl aspect-[16/9] rounded-frame overflow-hidden border border-brand-border-mint bg-brand-sage-tint shadow-card-hover relative will-change-transform"
-        >
-          {cause.imageSrc ? (
-            <Image
-              src={cause.imageSrc}
-              alt={cause.imageAlt}
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 1024px"
-              className="object-cover"
-            />
-          ) : (
-            <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-brand-mint-wash via-brand-sage-tint to-brand-mint-glow/60 p-8 text-center">
-              <span className="rounded-full border border-brand-border-mint bg-white/80 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-brand-forest">
-                {cause.name}
-              </span>
-              <p className="mt-3 text-sm text-brand-ink-muted max-w-md">
-                {cause.imageAlt} — authentic photo pending download from{" "}
-                {cause.href}
-              </p>
-            </div>
-          )}
+        <div style={{ perspective: "1400px" }} className="mt-10 w-full max-w-5xl">
+          <div
+            ref={mediaFrameRef}
+            style={{ transformStyle: "preserve-3d" }}
+            className="w-full aspect-[16/9] rounded-frame overflow-hidden border border-brand-border-mint bg-brand-sage-tint shadow-card-hover relative will-change-transform"
+          >
+            {cause.imageSrc ? (
+              <Image
+                src={cause.imageSrc}
+                alt={cause.imageAlt}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 1024px"
+                className="object-cover"
+              />
+            ) : (
+              <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-brand-mint-wash via-brand-sage-tint to-brand-mint-glow/60 p-8 text-center">
+                <span className="rounded-full border border-brand-border-mint bg-white/80 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-brand-forest">
+                  {cause.name}
+                </span>
+                <p className="mt-3 text-sm text-brand-ink-muted max-w-md">
+                  {cause.imageAlt} — authentic photo pending download from{" "}
+                  {cause.href}
+                </p>
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </section>

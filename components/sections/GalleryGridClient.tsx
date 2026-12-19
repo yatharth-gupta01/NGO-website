@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import { Tilt3D } from "@/components/ui/Tilt3D";
 import { siteContent } from "@/lib/content";
 
 export function GalleryGridClient() {
@@ -111,38 +112,40 @@ export function GalleryGridClient() {
         className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
       >
         {filteredItems.map((item, idx) => (
-          <button
-            key={item.id}
-            type="button"
-            data-gallery-card
-            onClick={() => setLightboxIdx(idx)}
-            className="group text-left rounded-card border border-brand-border-subtle bg-brand-base p-3 shadow-card transition-all duration-fast hover:-translate-y-1 hover:border-brand-border-mint hover:shadow-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-emerald"
-          >
-            <div className="relative aspect-[4/3] overflow-hidden rounded-btn bg-brand-sage-tint">
-              {item.imageSrc ? (
-                <Image
-                  src={item.imageSrc}
-                  alt={item.imageAlt}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover transition-transform duration-base group-hover:scale-[1.03]"
-                />
-              ) : (
-                <div className="flex h-full w-full items-center justify-center p-6 text-center text-xs text-brand-ink-muted">
-                  {item.imageAlt}
+          <div key={item.id} data-gallery-card>
+            <Tilt3D maxTilt={6} className="h-full rounded-card">
+              <button
+                type="button"
+                onClick={() => setLightboxIdx(idx)}
+                className="group h-full w-full text-left rounded-card border border-brand-border-subtle bg-brand-base p-3 shadow-card transition-all duration-fast hover:border-brand-border-mint hover:shadow-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-emerald"
+              >
+                <div className="relative aspect-[4/3] overflow-hidden rounded-btn bg-brand-sage-tint">
+                  {item.imageSrc ? (
+                    <Image
+                      src={item.imageSrc}
+                      alt={item.imageAlt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover transition-transform duration-base group-hover:scale-[1.03]"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center p-6 text-center text-xs text-brand-ink-muted">
+                      {item.imageAlt}
+                    </div>
+                  )}
                 </div>
-              )}
-            </div>
 
-            <div className="mt-3 px-1 flex items-center justify-between gap-2">
-              <span className="text-sm font-medium text-brand-ink-primary truncate">
-                {item.caption}
-              </span>
-              <span className="shrink-0 rounded-full bg-brand-mint-wash px-2.5 py-0.5 text-[11px] font-semibold text-brand-forest">
-                {item.tag}
-              </span>
-            </div>
-          </button>
+                <div className="mt-3 px-1 flex items-center justify-between gap-2">
+                  <span className="text-sm font-medium text-brand-ink-primary truncate">
+                    {item.caption}
+                  </span>
+                  <span className="shrink-0 rounded-full bg-brand-mint-wash px-2.5 py-0.5 text-[11px] font-semibold text-brand-forest">
+                    {item.tag}
+                  </span>
+                </div>
+              </button>
+            </Tilt3D>
+          </div>
         ))}
       </div>
 

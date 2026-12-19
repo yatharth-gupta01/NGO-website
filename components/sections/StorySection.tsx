@@ -7,6 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
+import { Tilt3D } from "@/components/ui/Tilt3D";
 import { siteContent } from "@/lib/content";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -70,31 +71,33 @@ export function StorySection() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          {/* Parallax Image Frame */}
+          {/* 3D Parallax Image Frame */}
           <div className="lg:col-span-6">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-frame border border-brand-border-mint bg-brand-sage-tint shadow-card-hover">
-              <div ref={imageRef} className="absolute -inset-y-6 inset-x-0 will-change-transform">
-                {storySection.imageSrc ? (
-                  <Image
-                    src={storySection.imageSrc}
-                    alt={storySection.imageAlt}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover"
-                  />
-                ) : (
-                  <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-brand-mint-wash via-brand-sage-tint to-brand-mint-glow/50 p-8 text-center">
-                    <span className="rounded-full border border-brand-border-mint bg-white/85 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-brand-forest">
-                      {storySection.label}
-                    </span>
-                    <p className="mt-3 max-w-sm text-sm text-brand-ink-muted">
-                      {storySection.imageAlt} — authentic photo pending download from{" "}
-                      {storySection.ctaHref}
-                    </p>
-                  </div>
-                )}
+            <Tilt3D maxTilt={6} perspective={1200} className="rounded-frame">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-frame border border-brand-border-mint bg-brand-sage-tint shadow-card-hover">
+                <div ref={imageRef} className="absolute -inset-y-6 inset-x-0 will-change-transform">
+                  {storySection.imageSrc ? (
+                    <Image
+                      src={storySection.imageSrc}
+                      alt={storySection.imageAlt}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className="object-cover"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-brand-mint-wash via-brand-sage-tint to-brand-mint-glow/50 p-8 text-center">
+                      <span className="rounded-full border border-brand-border-mint bg-white/85 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-brand-forest">
+                        {storySection.label}
+                      </span>
+                      <p className="mt-3 max-w-sm text-sm text-brand-ink-muted">
+                        {storySection.imageAlt} — authentic photo pending download from{" "}
+                        {storySection.ctaHref}
+                      </p>
+                    </div>
+                  )}
+                </div>
               </div>
-            </div>
+            </Tilt3D>
           </div>
 
           {/* Line-by-line Story Copy + Link */}

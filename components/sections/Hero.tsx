@@ -94,23 +94,29 @@ export function Hero() {
         });
       });
 
-      // Desktop-only (>= 768px): pin hero & scale photo frame to fill screen
+      // Desktop-only (>= 768px): pin hero, 3D rotateX flatten & scale photo frame to fill screen
       mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
         if (!sectionRef.current || !mediaFrameRef.current) return;
 
-        gsap.to(mediaFrameRef.current, {
-          scale: 1.18,
-          yPercent: -6,
-          ease: "none",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top top",
-            end: "+=85%",
-            pin: true,
-            scrub: 0.6,
-            anticipatePin: 1,
-          },
-        });
+        gsap.fromTo(
+          mediaFrameRef.current,
+          { rotateX: 12, scale: 0.98, yPercent: 0 },
+          {
+            rotateX: 0,
+            scale: 1.18,
+            yPercent: -6,
+            ease: "none",
+            transformOrigin: "center top",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top top",
+              end: "+=85%",
+              pin: true,
+              scrub: 0.6,
+              anticipatePin: 1,
+            },
+          }
+        );
       });
 
       // Desktop pointer parallax on floating icon chips
@@ -346,40 +352,46 @@ export function Hero() {
           </button>
         </div>
 
-        {/* Expanding Hero Photo Frame (scales up on scroll on desktop >= 768px) */}
+        {/* Expanding 3D Hero Photo Frame (rotates flat & scales up on scroll on desktop >= 768px) */}
         <div
-          ref={mediaFrameRef}
-          className="mt-10 w-full max-w-5xl aspect-[16/9] rounded-frame overflow-hidden border border-brand-border-mint bg-brand-sage-tint shadow-card-hover relative will-change-transform"
+          style={{ perspective: "1400px" }}
+          className="mt-10 w-full max-w-5xl"
         >
-          {slides.map((slide, idx) => (
-            <div
-              key={slide.id}
-              className={`absolute inset-0 transition-opacity duration-slow ease-out-expo ${
-                idx === activeIndex ? "opacity-100" : "opacity-0 pointer-events-none"
-              }`}
-            >
-              {slide.imageSrc ? (
-                <Image
-                  src={slide.imageSrc}
-                  alt={slide.imageAlt}
-                  fill
-                  priority={idx === 0}
-                  sizes="(max-width: 1024px) 100vw, 1024px"
-                  className="object-cover"
-                />
-              ) : (
-                <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-brand-mint-wash via-brand-sage-tint to-brand-mint-glow/60 p-8 text-center">
-                  <span className="rounded-full border border-brand-border-mint bg-white/80 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-brand-forest">
-                    {slide.label}
-                  </span>
-                  <p className="mt-3 text-sm text-brand-ink-muted max-w-md">
-                    {slide.imageAlt} — authentic photo pending download from{" "}
-                    {currentSlide.exploreHref}
-                  </p>
-                </div>
-              )}
-            </div>
-          ))}
+          <div
+            ref={mediaFrameRef}
+            style={{ transformStyle: "preserve-3d" }}
+            className="w-full aspect-[16/9] rounded-frame overflow-hidden border border-brand-border-mint bg-brand-sage-tint shadow-card-hover relative will-change-transform"
+          >
+            {slides.map((slide, idx) => (
+              <div
+                key={slide.id}
+                className={`absolute inset-0 transition-opacity duration-slow ease-out-expo ${
+                  idx === activeIndex ? "opacity-100" : "opacity-0 pointer-events-none"
+                }`}
+              >
+                {slide.imageSrc ? (
+                  <Image
+                    src={slide.imageSrc}
+                    alt={slide.imageAlt}
+                    fill
+                    priority={idx === 0}
+                    sizes="(max-width: 1024px) 100vw, 1024px"
+                    className="object-cover"
+                  />
+                ) : (
+                  <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-brand-mint-wash via-brand-sage-tint to-brand-mint-glow/60 p-8 text-center">
+                    <span className="rounded-full border border-brand-border-mint bg-white/80 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-brand-forest">
+                      {slide.label}
+                    </span>
+                    <p className="mt-3 text-sm text-brand-ink-muted max-w-md">
+                      {slide.imageAlt} — authentic photo pending download from{" "}
+                      {currentSlide.exploreHref}
+                    </p>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

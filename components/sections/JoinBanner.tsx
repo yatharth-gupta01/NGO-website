@@ -3,6 +3,7 @@
 import { ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
+import { Tilt3D } from "@/components/ui/Tilt3D";
 import { siteContent } from "@/lib/content";
 
 export function JoinBanner() {
@@ -61,20 +62,19 @@ export function JoinBanner() {
             {/* Three-Step Donate Strip */}
             <div className="relative z-10 mt-10 pt-8 border-t border-brand-border-mint/70 grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
               {steps.map((item) => (
-                <div
-                  key={item.step}
-                  className="rounded-card border border-brand-border-mint/70 bg-white/85 p-5 backdrop-blur-sm shadow-card"
-                >
-                  <span className="font-display text-2xl font-bold text-brand-warm">
-                    {item.step}
-                  </span>
-                  <h3 className="mt-1 font-display text-xl font-bold uppercase tracking-tight text-brand-ink-primary">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1 text-sm text-brand-ink-body">
-                    {item.description}
-                  </p>
-                </div>
+                <Tilt3D key={item.step} maxTilt={6} className="rounded-card">
+                  <div className="h-full rounded-card border border-brand-border-mint/70 bg-white/85 p-5 backdrop-blur-sm shadow-card">
+                    <span className="font-display text-2xl font-bold text-brand-warm">
+                      {item.step}
+                    </span>
+                    <h3 className="mt-1 font-display text-xl font-bold uppercase tracking-tight text-brand-ink-primary">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1 text-sm text-brand-ink-body">
+                      {item.description}
+                    </p>
+                  </div>
+                </Tilt3D>
               ))}
             </div>
           </div>
