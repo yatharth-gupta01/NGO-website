@@ -19,7 +19,8 @@ export function GallerySection() {
 
   const [selectedTag, setSelectedTag] = useState<string>(gallerySection.allTag);
   const sectionRef = useRef<HTMLElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
+  const scrollTrackRef = useRef<HTMLDivElement>(null);
+  const dragTrackRef = useRef<HTMLDivElement>(null);
   const completedRef = useRef(false);
   const dragState = useRef<{
     active: boolean;
@@ -47,23 +48,24 @@ export function GallerySection() {
     [gallery, gallerySection.allTag, selectedTag]
   );
 
-  // Pinned horizontal scroll on scroll-down; permanently stopped once the user reaches the footer
+  // Pinned horizontal scroll on scroll-down (owns scrollTrackRef EXCLUSIVELY); permanently stopped after reaching footer
   useGSAP(
     () => {
       if (completedRef.current) return;
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const track = trackRef.current;
+        const scrollTrack = scrollTrackRef.current;
+        const dragTrack = dragTrackRef.current;
         const section = sectionRef.current;
-        if (!track || !section) return;
+        if (!scrollTrack || !dragTrack || !section) return;
 
         const getDistance = () =>
-          Math.max(0, track.scrollWidth - track.parentElement!.clientWidth);
+          Math.max(0, dragTrack.scrollWidth - scrollTrack.parentElement!.clientWidth);
 
         if (getDistance() <= 0) return;
 
-        const tween = gsap.to(track, {
+        const tween = gsap.to(scrollTrack, {
           x: () => -getDistance(),
           ease: "none",
           scrollTrigger: {
@@ -75,12 +77,6 @@ export function GallerySection() {
             scrub: 0.4,
             invalidateOnRefresh: true,
             anticipatePin: 1,
-            onUpdate: () => {
-              const current = Number(gsap.getProperty(track, "x"));
-              if (!Number.isNaN(current)) {
-                dragState.current.currentX = current;
-              }
-            },
           },
         });
 
@@ -100,7 +96,8 @@ export function GallerySection() {
 
             tween.scrollTrigger?.kill(true);
             tween.kill();
-            gsap.set(track, { x: 0 });
+            gsap.set(scrollTrack, { x: 0 });
+            gsap.set(dragTrack, { x: 0 });
             dragState.current.currentX = 0;
 
             ScrollTrigger.refresh();
@@ -124,12 +121,29 @@ export function GallerySection() {
     { scope: sectionRef, dependencies: [selectedTag] }
   );
 
+  // Drag/swipe handlers ONLY touch dragTrackRef — NEVER kill ScrollTrigger's tween!
+  const getDragBounds = () => {
+    const scrollTrack = scrollTrackRef.current;
+    const dragTrack = dragTrackRef.current;
+    if (!scrollTrack || !dragTrack) return { min: 0, max: 0 };
+    const totalDistance = Math.max(
+      0,
+      dragTrack.scrollWidth - (scrollTrack.parentElement?.clientWidth ?? 0)
+    );
+    const scrollX = Number(gsap.getProperty(scrollTrack, "x")) || 0;
+    // Keep combined (scrollX + dragX) strictly inside [-totalDistance, 0]
+    return {
+      min: Math.min(0, -totalDistance - scrollX),
+      max: Math.max(0, -scrollX),
+    };
+  };
+
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    const track = trackRef.current;
-    if (!track) return;
-    gsap.killTweensOf(track);
+    const dragTrack = dragTrackRef.current;
+    if (!dragTrack) return;
+    gsap.killTweensOf(dragTrack);
     e.currentTarget.setPointerCapture?.(e.pointerId);
-    const current = Number(gsap.getProperty(track, "x"));
+    const current = Number(gsap.getProperty(dragTrack, "x"));
     const safeCurrent = Number.isNaN(current) ? dragState.current.currentX : current;
     dragState.current = {
       active: true,
@@ -143,7 +157,8 @@ export function GallerySection() {
   };
 
   const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!dragState.current.active || !trackRef.current) return;
+    const dragTrack = dragTrackRef.current;
+    if (!dragState.current.active || !dragTrack) return;
     const now = performance.now();
     const dt = Math.max(8, now - dragState.current.lastTime);
     const dx = e.clientX - dragState.current.lastX;
@@ -151,37 +166,31 @@ export function GallerySection() {
     dragState.current.lastX = e.clientX;
     dragState.current.lastTime = now;
 
-    // 1.7x responsive swipe sensitivity so mobile left/right swipes feel crisp & fast
+    // 1.7x responsive swipe sensitivity on touch
     const multiplier = e.pointerType === "touch" ? 1.7 : 1.25;
     const raw =
       dragState.current.startTrackX +
       (e.clientX - dragState.current.startPointerX) * multiplier;
-    const maxDrag = Math.max(
-      0,
-      trackRef.current.scrollWidth - (trackRef.current.parentElement?.clientWidth ?? 0)
-    );
-    const clamped = Math.max(-maxDrag, Math.min(0, raw));
+    const { min, max } = getDragBounds();
+    const clamped = Math.max(min, Math.min(max, raw));
     dragState.current.currentX = clamped;
-    gsap.set(trackRef.current, { x: clamped });
+    gsap.set(dragTrack, { x: clamped });
   };
 
   const onPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!dragState.current.active || !trackRef.current) return;
+    const dragTrack = dragTrackRef.current;
+    if (!dragState.current.active || !dragTrack) return;
     dragState.current.active = false;
     e.currentTarget.releasePointerCapture?.(e.pointerId);
 
-    const maxDrag = Math.max(
-      0,
-      trackRef.current.scrollWidth - (trackRef.current.parentElement?.clientWidth ?? 0)
-    );
-    // Smooth momentum throw on swipe release
+    const { min, max } = getDragBounds();
     const momentum = dragState.current.velocity * 260;
     const target = Math.max(
-      -maxDrag,
-      Math.min(0, dragState.current.currentX + momentum)
+      min,
+      Math.min(max, dragState.current.currentX + momentum)
     );
     dragState.current.currentX = target;
-    gsap.to(trackRef.current, {
+    gsap.to(dragTrack, {
       x: target,
       duration: 0.45,
       ease: "power3.out",
@@ -212,7 +221,11 @@ export function GallerySection() {
                   type="button"
                   onClick={() => {
                     dragState.current.currentX = 0;
-                    if (trackRef.current) gsap.set(trackRef.current, { x: 0 });
+                    if (scrollTrackRef.current) gsap.set(scrollTrackRef.current, { x: 0 });
+                    if (dragTrackRef.current) {
+                      gsap.killTweensOf(dragTrackRef.current);
+                      gsap.set(dragTrackRef.current, { x: 0 });
+                    }
                     setSelectedTag(tag);
                   }}
                   aria-pressed={active}
@@ -229,51 +242,53 @@ export function GallerySection() {
           </div>
         </div>
 
-        {/* Horizontal Track (fast touch swipe + drag + scroll-pin) */}
+        {/* Nested tracks: scrollTrackRef (ScrollTrigger) wraps dragTrackRef (touch/mouse drag) */}
         <div
           style={{ touchAction: "pan-y" }}
           className="mt-10 overflow-hidden cursor-grab active:cursor-grabbing select-none"
         >
-          <div
-            ref={trackRef}
-            onPointerDown={onPointerDown}
-            onPointerMove={onPointerMove}
-            onPointerUp={onPointerUp}
-            onPointerCancel={onPointerUp}
-            style={{ touchAction: "pan-y" }}
-            className="flex gap-6 will-change-transform"
-          >
-            {filteredItems.map((item) => (
-              <figure
-                key={item.id}
-                className="snap-start shrink-0 w-[82vw] sm:w-[360px] md:w-[400px] rounded-card border border-brand-border-subtle bg-brand-base p-3 shadow-card"
-              >
-                <div className="relative aspect-[4/3] overflow-hidden rounded-btn bg-brand-sage-tint">
-                  {item.imageSrc ? (
-                    <Image
-                      src={item.imageSrc}
-                      alt={item.imageAlt}
-                      fill
-                      sizes="(max-width: 768px) 82vw, 400px"
-                      className="object-cover pointer-events-none"
-                    />
-                  ) : (
-                    <div className="flex h-full w-full items-center justify-center p-6 text-center text-xs text-brand-ink-muted">
-                      {item.imageAlt}
-                    </div>
-                  )}
-                </div>
+          <div ref={scrollTrackRef} className="will-change-transform">
+            <div
+              ref={dragTrackRef}
+              onPointerDown={onPointerDown}
+              onPointerMove={onPointerMove}
+              onPointerUp={onPointerUp}
+              onPointerCancel={onPointerUp}
+              style={{ touchAction: "pan-y" }}
+              className="flex gap-6 will-change-transform"
+            >
+              {filteredItems.map((item) => (
+                <figure
+                  key={item.id}
+                  className="snap-start shrink-0 w-[82vw] sm:w-[360px] md:w-[400px] rounded-card border border-brand-border-subtle bg-brand-base p-3 shadow-card"
+                >
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-btn bg-brand-sage-tint">
+                    {item.imageSrc ? (
+                      <Image
+                        src={item.imageSrc}
+                        alt={item.imageAlt}
+                        fill
+                        sizes="(max-width: 768px) 82vw, 400px"
+                        className="object-cover pointer-events-none"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center p-6 text-center text-xs text-brand-ink-muted">
+                        {item.imageAlt}
+                      </div>
+                    )}
+                  </div>
 
-                <figcaption className="mt-3 px-1 flex items-center justify-between gap-2">
-                  <span className="text-sm font-medium text-brand-ink-primary truncate">
-                    {item.caption}
-                  </span>
-                  <span className="shrink-0 rounded-full bg-brand-mint-wash px-2.5 py-0.5 text-[11px] font-semibold text-brand-forest">
-                    {item.tag}
-                  </span>
-                </figcaption>
-              </figure>
-            ))}
+                  <figcaption className="mt-3 px-1 flex items-center justify-between gap-2">
+                    <span className="text-sm font-medium text-brand-ink-primary truncate">
+                      {item.caption}
+                    </span>
+                    <span className="shrink-0 rounded-full bg-brand-mint-wash px-2.5 py-0.5 text-[11px] font-semibold text-brand-forest">
+                      {item.tag}
+                    </span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
         </div>
       </div>
