@@ -42,17 +42,17 @@ export function CauseHero({ cause }: CauseHeroProps) {
 
         gsap.fromTo(
           mediaFrameRef.current,
-          { rotateX: 14, scale: 0.96, yPercent: 0 },
+          { rotateX: 14, scale: 0.94, yPercent: 0 },
           {
             rotateX: 0,
-            scale: isDesktop ? 1.18 : 1.12,
-            yPercent: isDesktop ? -6 : -4,
+            scale: 1.0,
+            yPercent: isDesktop ? -2 : -1,
             ease: "none",
             transformOrigin: "center top",
             scrollTrigger: {
               trigger: sectionRef.current,
               start: "top top",
-              end: isDesktop ? "+=80%" : "+=50%",
+              end: isDesktop ? "+=65%" : "+=45%",
               pin: true,
               scrub: 0.5,
               anticipatePin: 1,
@@ -95,7 +95,7 @@ export function CauseHero({ cause }: CauseHeroProps) {
           </Button>
         </div>
 
-        <div style={{ perspective: "1400px" }} className="mt-10 w-full max-w-[1440px]">
+        <div style={{ perspective: "1400px" }} className="mt-8 w-full max-w-6xl mx-auto">
           <div
             ref={mediaFrameRef}
             style={{ transformStyle: "preserve-3d" }}

@@ -108,17 +108,17 @@ export function Hero() {
 
         gsap.fromTo(
           mediaFrameRef.current,
-          { rotateX: 18, scale: 0.94, yPercent: 0 },
+          { rotateX: 16, scale: 0.94, yPercent: 0 },
           {
             rotateX: 0,
-            scale: isDesktop ? 1.18 : 1.12,
-            yPercent: isDesktop ? -6 : -4,
+            scale: 1.0,
+            yPercent: isDesktop ? -2 : -1,
             ease: "none",
             transformOrigin: "center top",
             scrollTrigger: {
               trigger: sectionRef.current,
               start: "top top",
-              end: isDesktop ? "+=85%" : "+=55%",
+              end: isDesktop ? "+=70%" : "+=45%",
               pin: true,
               scrub: 0.5,
               anticipatePin: 1,
@@ -363,7 +363,7 @@ export function Hero() {
         {/* Expanding 3D Hero Photo Frame with orbiting 3D impact cards */}
         <div
           style={{ perspective: "1400px" }}
-          className="relative mt-10 w-full max-w-[1440px]"
+          className="relative mt-8 w-full max-w-6xl mx-auto"
         >
           {/* Floating 3D Orbiting Impact Cards (desktop/tablet) */}
           {floatingStats.map((stat) => (
