@@ -12,16 +12,12 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
   const lastScrollY = useRef(0);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => {
       const currentY = window.scrollY;
-      const docHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
-      setScrollProgress(docHeight > 0 ? Math.min(1, Math.max(0, currentY / docHeight)) : 0);
       setScrolled(currentY > 24);
 
       if (mobileOpen) {
@@ -77,17 +73,6 @@ export function Header() {
 
   return (
     <>
-      {/* Razor-thin GPU-only scroll progress bar */}
-      <div
-        aria-hidden="true"
-        className="fixed inset-x-0 top-0 z-[60] h-[3px] pointer-events-none bg-transparent"
-      >
-        <div
-          className="h-full w-full origin-left bg-gradient-to-r from-[#34D399] via-[#10B981] to-[#EA7A2E] will-change-transform"
-          style={{ transform: `scaleX(${scrollProgress})` }}
-        />
-      </div>
-
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-transform duration-base ease-out-expo ${
           hidden ? "-translate-y-full" : "translate-y-0"
