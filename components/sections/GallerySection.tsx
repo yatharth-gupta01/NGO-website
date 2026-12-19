@@ -20,6 +20,7 @@ export function GallerySection() {
   const [selectedTag, setSelectedTag] = useState<string>(gallerySection.allTag);
   const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  const completedRef = useRef(false);
   const dragState = useRef<{ active: boolean; startX: number; currentX: number }>({
     active: false,
     startX: 0,
@@ -34,9 +35,10 @@ export function GallerySection() {
     [gallery, gallerySection.allTag, selectedTag]
   );
 
-  // One-time horizontal showcase when scrolling down into the gallery (never re-pins on scroll up)
+  // Pinned horizontal scroll on scroll-down; permanently stopped once the user reaches the footer
   useGSAP(
     () => {
+      if (completedRef.current) return;
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
@@ -49,27 +51,60 @@ export function GallerySection() {
 
         if (getDistance() <= 0) return;
 
-        gsap.fromTo(
-          track,
-          { x: 0 },
-          {
-            x: () => -getDistance(),
-            duration: 9,
-            ease: "sine.inOut",
+        const tween = gsap.to(track, {
+          x: () => -getDistance(),
+          ease: "none",
+          scrollTrigger: {
+            trigger: section,
+            start: "top top",
+            end: () => `+=${getDistance() + 180}`,
+            pin: true,
+            scrub: 0.6,
+            invalidateOnRefresh: true,
             onUpdate: () => {
               const current = Number(gsap.getProperty(track, "x"));
               if (!Number.isNaN(current)) {
                 dragState.current.currentX = current;
               }
             },
-            scrollTrigger: {
-              trigger: section,
-              start: "top 70%",
-              once: true,
-              invalidateOnRefresh: true,
-            },
-          }
-        );
+          },
+        });
+
+        const footer = document.querySelector("footer");
+        if (!footer) return;
+
+        const footerTrigger = ScrollTrigger.create({
+          trigger: footer,
+          start: "top 95%",
+          once: true,
+          onEnter: () => {
+            if (completedRef.current) return;
+            completedRef.current = true;
+
+            const scrollBefore = window.scrollY;
+            const heightBefore = document.documentElement.scrollHeight;
+
+            tween.scrollTrigger?.kill(true);
+            tween.kill();
+            gsap.set(track, { x: 0 });
+            dragState.current.currentX = 0;
+
+            ScrollTrigger.refresh();
+
+            const heightAfter = document.documentElement.scrollHeight;
+            const removedHeight = heightBefore - heightAfter;
+            if (removedHeight > 0) {
+              window.scrollTo({
+                top: Math.max(0, scrollBefore - removedHeight),
+                behavior: "instant" as ScrollBehavior,
+              });
+            }
+          },
+        });
+
+        return () => {
+          footerTrigger.kill();
+        };
       });
     },
     { scope: sectionRef, dependencies: [selectedTag] }
