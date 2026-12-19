@@ -27,6 +27,26 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+@keyframes logoFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translateY(-2px) rotate(4deg) scale(1.04);
+  }
+  50% {
+    transform: translateY(0px) rotate(0deg) scale(1.06);
+  }
+  75% {
+    transform: translateY(-2px) rotate(-4deg) scale(1.04);
+  }
+}
+
+.animate-logo-float {
+  animation: logoFloat 4.8s ease-in-out infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -60,9 +60,9 @@ export function Footer() {
                 <Image
                   src={siteContent.brand.logoPath}
                   alt={siteContent.brand.logoAlt}
-                  width={36}
-                  height={36}
-                  className="h-9 w-9 object-contain shrink-0"
+                  width={48}
+                  height={48}
+                  className="h-12 w-12 object-contain shrink-0 mix-blend-multiply animate-logo-float"
                 />
                 <p className="font-display text-2xl font-bold uppercase tracking-tight text-brand-ink-primary">
                   {siteContent.brand.name}

@@ -94,10 +94,10 @@ export function Header() {
               <Image
                 src={siteContent.brand.logoPath}
                 alt={siteContent.brand.logoAlt}
-                width={36}
-                height={36}
+                width={44}
+                height={44}
                 priority
-                className="h-9 w-9 object-contain shrink-0"
+                className="h-11 w-11 object-contain shrink-0 mix-blend-multiply animate-logo-float"
               />
               <span>{siteContent.brand.name}</span>
             </Link>
