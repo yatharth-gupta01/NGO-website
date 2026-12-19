@@ -30,10 +30,10 @@ const floatingIcons = [
 ];
 
 const floatingStats = [
-  { value: "50K+", label: "Meals & Clothes", pos: "top-4 left-3 lg:top-6 lg:left-6", tilt: "-rotate-3" },
-  { value: "30K+", label: "Interns Trained", pos: "top-4 right-3 lg:top-6 lg:right-6", tilt: "rotate-3" },
-  { value: "20K+", label: "Saplings Planted", pos: "bottom-4 left-3 lg:bottom-6 lg:left-6", tilt: "rotate-2" },
-  { value: "900+", label: "Women Empowered", pos: "bottom-4 right-3 lg:bottom-6 lg:right-6", tilt: "-rotate-2" },
+  { value: "50K+", label: "Meals & Clothes", pos: "top-6 -left-3 lg:-left-10", tilt: "-rotate-6" },
+  { value: "30K+", label: "Interns Trained", pos: "top-10 -right-3 lg:-right-10", tilt: "rotate-6" },
+  { value: "20K+", label: "Saplings Planted", pos: "bottom-8 -left-3 lg:-left-8", tilt: "rotate-3" },
+  { value: "900+", label: "Women Empowered", pos: "bottom-12 -right-3 lg:-right-8", tilt: "-rotate-3" },
 ];
 
 export function Hero() {
@@ -44,7 +44,6 @@ export function Hero() {
   const [isFocused, setIsFocused] = useState(false);
 
   const sectionRef = useRef<HTMLElement>(null);
-  const mediaStageRef = useRef<HTMLDivElement>(null);
   const mediaFrameRef = useRef<HTMLDivElement>(null);
   const touchStartX = useRef<number | null>(null);
 
@@ -102,26 +101,26 @@ export function Hero() {
         });
       });
 
-      // Let headline scroll up naturally, then pin the FULL centered photo frame & smoothly zoom to cover
+      // Pin hero, 3D rotateX flatten & scale photo frame on ALL viewports (snappier on phone)
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        if (!mediaStageRef.current || !mediaFrameRef.current) return;
+        if (!sectionRef.current || !mediaFrameRef.current) return;
         const isDesktop = window.innerWidth >= 768;
 
         gsap.fromTo(
           mediaFrameRef.current,
-          { rotateX: 12, scale: 0.94 },
+          { rotateX: 16, scale: 0.94, yPercent: 0 },
           {
             rotateX: 0,
             scale: 1.0,
+            yPercent: isDesktop ? -2 : -1,
             ease: "none",
-            transformOrigin: "center center",
+            transformOrigin: "center top",
             scrollTrigger: {
-              trigger: mediaStageRef.current,
-              start: "center center",
-              end: isDesktop ? "+=55%" : "+=35%",
+              trigger: sectionRef.current,
+              start: "top top",
+              end: isDesktop ? "+=70%" : "+=45%",
               pin: true,
-              pinSpacing: true,
-              scrub: 0.45,
+              scrub: 0.5,
               anticipatePin: 1,
             },
           }
@@ -215,6 +214,29 @@ export function Hero() {
       }}
       className="relative z-10 min-h-[92vh] md:min-h-screen overflow-hidden bg-[radial-gradient(circle_at_15%_15%,rgba(167,243,208,0.55)_0%,transparent_42%),radial-gradient(circle_at_85%_25%,rgba(234,122,46,0.16)_0%,transparent_38%),radial-gradient(circle_at_50%_80%,rgba(52,211,153,0.22)_0%,transparent_50%),linear-gradient(180deg,#ECFDF5_0%,#FFFFFF_55%,#ECFDF5_100%)] pt-28 md:pt-32 pb-16"
     >
+      {/* Low-opacity full-bleed backdrop of the active hero slide */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+        {slides.map((slide, idx) =>
+          slide.imageSrc ? (
+            <div
+              key={`bg-${slide.id}`}
+              className={`absolute inset-0 transition-opacity duration-slow ease-out-expo ${
+                idx === activeIndex ? "opacity-[0.18]" : "opacity-0"
+              }`}
+            >
+              <Image
+                src={slide.imageSrc}
+                alt=""
+                fill
+                sizes="100vw"
+                className="object-cover object-center"
+              />
+            </div>
+          ) : null
+        )}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#ECFDF5]/65 via-white/35 to-[#ECFDF5]/85" />
+      </div>
+
       {/* Concentric Ripple Circles Behind Headline */}
       <div
         aria-hidden="true"
@@ -361,24 +383,23 @@ export function Hero() {
           </button>
         </div>
 
-        {/* Expanding 3D Hero Photo Stage — pins centered so 100% of the photo is visible */}
+        {/* Expanding 3D Hero Photo Frame with orbiting 3D impact cards */}
         <div
-          ref={mediaStageRef}
           style={{ perspective: "1400px" }}
           className="relative mt-8 w-full max-w-6xl mx-auto"
         >
-          {/* Floating 3D Orbiting Impact Cards (kept cleanly inside frame bounds) */}
+          {/* Floating 3D Orbiting Impact Cards (desktop/tablet) */}
           {floatingStats.map((stat) => (
             <div
               key={stat.label}
               data-float-chip
               aria-hidden="true"
-              className={`hidden md:flex flex-col items-start absolute ${stat.pos} ${stat.tilt} z-30 rounded-card border border-brand-border-mint bg-white/95 px-4 py-2.5 shadow-[0_18px_36px_-10px_rgba(11,59,36,0.24)]`}
+              className={`hidden md:flex flex-col items-start absolute ${stat.pos} ${stat.tilt} z-30 rounded-card border border-brand-border-mint bg-white/95 px-4 py-3 shadow-[0_20px_40px_-12px_rgba(11,59,36,0.22)]`}
             >
               <span className="font-display text-2xl lg:text-3xl font-extrabold leading-none text-brand-warm">
                 {stat.value}
               </span>
-              <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-brand-ink-primary">
+              <span className="mt-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-brand-ink-primary">
                 {stat.label}
               </span>
             </div>
@@ -387,7 +408,7 @@ export function Hero() {
           <div
             ref={mediaFrameRef}
             style={{ transformStyle: "preserve-3d" }}
-            className="w-full aspect-[16/9] max-h-[76vh] rounded-frame overflow-hidden border border-brand-border-mint bg-brand-sage-tint shadow-[0_30px_70px_-18px_rgba(11,59,36,0.28)] relative will-change-transform"
+            className="w-full aspect-[16/9] rounded-frame overflow-hidden border border-brand-border-mint bg-brand-sage-tint shadow-[0_30px_70px_-18px_rgba(11,59,36,0.28)] relative will-change-transform"
           >
             {slides.map((slide, idx) => (
               <div
