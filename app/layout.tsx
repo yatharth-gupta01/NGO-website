@@ -49,9 +49,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${barlowCondensed.variable} ${plusJakartaSans.variable}`}
     >
-      <body className="min-h-screen flex flex-col bg-brand-base text-brand-ink-body antialiased">
+      <body
+        suppressHydrationWarning
+        className="min-h-screen flex flex-col bg-brand-base text-brand-ink-body antialiased"
+      >
         <LenisProvider>
           <Header />
           <main className="flex-1">{children}</main>
