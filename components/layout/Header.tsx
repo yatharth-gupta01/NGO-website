@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Menu, X, Heart } from "lucide-react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
@@ -85,11 +86,19 @@ export function Header() {
                 : "rounded-nav bg-transparent border border-transparent"
             }`}
           >
-            {/* Brand Logo / Wordmark — keep official InAmigos logo unchanged once asset is placed */}
+            {/* Official unchanged InAmigos Foundation logo */}
             <Link
               href="/"
               className="flex items-center gap-2.5 font-display text-xl sm:text-2xl font-bold uppercase tracking-tight text-brand-ink-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-emerald rounded-btn"
             >
+              <Image
+                src={siteContent.brand.logoPath}
+                alt={siteContent.brand.logoAlt}
+                width={36}
+                height={36}
+                priority
+                className="h-9 w-9 object-contain shrink-0"
+              />
               <span>{siteContent.brand.name}</span>
             </Link>
 

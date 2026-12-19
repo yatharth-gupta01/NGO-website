@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Mail, Instagram, Facebook, Linkedin, Youtube, Twitter, ShieldCheck } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -55,9 +56,18 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12 pb-12 border-b border-brand-border-subtle">
           <div className="md:col-span-5 space-y-5">
             <div>
-              <p className="font-display text-2xl font-bold uppercase tracking-tight text-brand-ink-primary">
-                {siteContent.brand.name}
-              </p>
+              <div className="flex items-center gap-2.5">
+                <Image
+                  src={siteContent.brand.logoPath}
+                  alt={siteContent.brand.logoAlt}
+                  width={36}
+                  height={36}
+                  className="h-9 w-9 object-contain shrink-0"
+                />
+                <p className="font-display text-2xl font-bold uppercase tracking-tight text-brand-ink-primary">
+                  {siteContent.brand.name}
+                </p>
+              </div>
               <a
                 href={`mailto:${siteContent.contact.email}`}
                 className="mt-2 inline-flex items-center gap-2 text-sm font-medium text-brand-ink-body hover:text-brand-forest transition-colors"

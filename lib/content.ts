@@ -111,8 +111,8 @@ export const siteContent = {
     name: "InAmigos Foundation",
     shortWordmark: "InAmigos",
     domain: "https://inamigosfoundation.org.in",
-    // TODO: Place official unchanged InAmigos logo file in public/images/inamigos-logo.png
-    logoPath: "/images/inamigos-logo.png",
+    // Source: https://inamigosfoundation.org.in/logo/mark-dark.png (unchanged official logo)
+    logoPath: "/images/inamigos-logo-dark.png",
     logoAlt: "InAmigos Foundation official logo",
   },
 
@@ -134,7 +134,7 @@ export const siteContent = {
     },
   },
 
-  // Source: https://inamigosfoundation.org.in (slide names from prompt; verbatim headlines/subtext/photos pending live-site scrape)
+  // Source: https://inamigosfoundation.org.in (slide names from prompt; verbatim headlines/subtext pending live-site copy scrape)
   hero: {
     slides: [
       {
@@ -146,7 +146,8 @@ export const siteContent = {
         exploreLabel: "Explore",
         donateHref: "/donate",
         donateLabel: "Donate",
-        imageAlt: "InAmigos Foundation BachpanShala initiative",
+        imageSrc: "/images/children-learning-materials.webp",
+        imageAlt: "Children with learning materials — BachpanShala",
       },
       {
         id: "udaan",
@@ -157,6 +158,7 @@ export const siteContent = {
         exploreLabel: "Explore",
         donateHref: "/donate",
         donateLabel: "Donate",
+        imageSrc: "/images/hero-slide-udaan.webp",
         imageAlt: "InAmigos Foundation Udaan initiative",
       },
       {
@@ -168,7 +170,8 @@ export const siteContent = {
         exploreLabel: "Explore",
         donateHref: "/donate",
         donateLabel: "Donate",
-        imageAlt: "InAmigos Foundation Jeev initiative",
+        imageSrc: "/images/hero-slide-jeev.webp",
+        imageAlt: "InAmigos Foundation Jeev animal welfare initiative",
       },
       {
         id: "sewa",
@@ -179,7 +182,8 @@ export const siteContent = {
         exploreLabel: "Explore",
         donateHref: "/donate",
         donateLabel: "Donate",
-        imageAlt: "InAmigos Foundation Sewa initiative",
+        imageSrc: "/images/hero-slide-sewa.webp",
+        imageAlt: "InAmigos Foundation Sewa food distribution initiative",
       },
       {
         id: "prakriti",
@@ -190,7 +194,8 @@ export const siteContent = {
         exploreLabel: "Explore",
         donateHref: "/donate",
         donateLabel: "Donate",
-        imageAlt: "InAmigos Foundation Prakriti initiative",
+        imageSrc: "/images/hero-slide-prakriti.webp",
+        imageAlt: "InAmigos Foundation Prakriti sapling care initiative",
       },
     ] as HeroSlide[],
     controls: {
@@ -228,7 +233,8 @@ export const siteContent = {
       fullDescription: [
         "TODO: Copy exact full description paragraphs from https://inamigosfoundation.org.in/causes/sewa.",
       ],
-      imageAlt: "InAmigos Foundation Sewa initiative",
+      imageSrc: "/images/sewa-food-distribution.webp",
+      imageAlt: "InAmigos Foundation Sewa food distribution drive",
       href: "/causes/sewa",
     },
     {
@@ -239,7 +245,8 @@ export const siteContent = {
       fullDescription: [
         "TODO: Copy exact full description paragraphs from https://inamigosfoundation.org.in/causes/bachpanshala.",
       ],
-      imageAlt: "InAmigos Foundation BachpanShala initiative",
+      imageSrc: "/images/bachpanshala-right-to-education.webp",
+      imageAlt: "InAmigos Foundation BachpanShala right to education initiative",
       href: "/causes/bachpanshala",
     },
     {
@@ -250,7 +257,8 @@ export const siteContent = {
       fullDescription: [
         "TODO: Copy exact full description paragraphs from https://inamigosfoundation.org.in/causes/jeev.",
       ],
-      imageAlt: "InAmigos Foundation Jeev initiative",
+      imageSrc: "/images/jeev-animal-welfare.webp",
+      imageAlt: "InAmigos Foundation Jeev animal welfare initiative",
       href: "/causes/jeev",
     },
     {
@@ -261,6 +269,7 @@ export const siteContent = {
       fullDescription: [
         "TODO: Copy exact full description paragraphs from https://inamigosfoundation.org.in/causes/udaan.",
       ],
+      imageSrc: "/images/hero-slide-udaan.webp",
       imageAlt: "InAmigos Foundation Udaan initiative",
       href: "/causes/udaan",
     },
@@ -272,7 +281,8 @@ export const siteContent = {
       fullDescription: [
         "TODO: Copy exact full description paragraphs from https://inamigosfoundation.org.in/causes/prakriti.",
       ],
-      imageAlt: "InAmigos Foundation Prakriti initiative",
+      imageSrc: "/images/prakriti-sapling-care.webp",
+      imageAlt: "InAmigos Foundation Prakriti sapling care drive",
       href: "/causes/prakriti",
     },
     {
@@ -283,12 +293,13 @@ export const siteContent = {
       fullDescription: [
         "TODO: Copy exact full description paragraphs from https://inamigosfoundation.org.in/causes/vikas.",
       ],
-      imageAlt: "InAmigos Foundation Vikas initiative",
+      imageSrc: "/images/community-engagement.webp",
+      imageAlt: "InAmigos Foundation community engagement",
       href: "/causes/vikas",
     },
   ] as CauseSummary[],
 
-  // Source: https://inamigosfoundation.org.in/our-story (heading from user prompt; verbatim paragraphs & photo pending live-site scrape)
+  // Source: https://inamigosfoundation.org.in/our-story (heading from user prompt; verbatim paragraphs pending live-site scrape)
   storySection: {
     label: "Our Story",
     heading: "Founded in Bilaspur.",
@@ -299,8 +310,8 @@ export const siteContent = {
     ],
     ctaLabel: "Our story",
     ctaHref: "/our-story",
-    imageSrc: undefined as string | undefined,
-    imageAlt: "InAmigos Foundation community work in Bilaspur and across India",
+    imageSrc: "/images/founded-in-bilaspur-story.webp",
+    imageAlt: "Founded in Bilaspur. Built to work across India.",
   },
 
   // Source: https://inamigosfoundation.org.in (statement from user prompt; counter values pending live-site scroll capture)
@@ -411,7 +422,8 @@ export const siteContent = {
       body: [
         "TODO: Copy exact full article text and date from https://inamigosfoundation.org.in/blog.",
       ],
-      imageAlt: "InAmigos Foundation field story 1",
+      imageSrc: "/images/foundation-story-volunteers.webp",
+      imageAlt: "Volunteers sharing support with community members",
     },
     {
       slug: "story-02",
@@ -422,18 +434,20 @@ export const siteContent = {
       body: [
         "TODO: Copy exact full article text and date from https://inamigosfoundation.org.in/blog.",
       ],
-      imageAlt: "InAmigos Foundation field story 2",
+      imageSrc: "/images/bachpanshala-learning.webp",
+      imageAlt: "Children learning at BachpanShala",
     },
     {
       slug: "story-03",
       title: "TODO: Blog Post 3 Title from /blog",
-      category: "Education",
+      category: "Environment",
       publishedAt: "TODO: Date",
       excerpt: "TODO: Copy exact excerpt from https://inamigosfoundation.org.in/blog.",
       body: [
         "TODO: Copy exact full article text and date from https://inamigosfoundation.org.in/blog.",
       ],
-      imageAlt: "InAmigos Foundation field story 3",
+      imageSrc: "/images/prakriti-sapling-care.webp",
+      imageAlt: "InAmigos Foundation Prakriti sapling care",
     },
   ] as BlogPostItem[],
 
@@ -446,28 +460,88 @@ export const siteContent = {
   },
   gallery: [
     {
-      id: "gal-sewa",
+      id: "gal-sewa-distribution",
       tag: "Sewa",
-      caption: "TODO: Authentic InAmigos Sewa photo caption",
-      imageAlt: "InAmigos Foundation Sewa outreach photo",
+      caption: "Sewa food distribution drive",
+      imageSrc: "/images/sewa-food-distribution.webp",
+      imageAlt: "InAmigos Foundation Sewa food distribution drive",
     },
     {
-      id: "gal-bachpanshala",
+      id: "gal-bachpanshala-edu",
       tag: "BachpanShala",
-      caption: "TODO: Authentic InAmigos BachpanShala photo caption",
-      imageAlt: "InAmigos Foundation BachpanShala learning session",
+      caption: "BachpanShala — right to education",
+      imageSrc: "/images/bachpanshala-right-to-education.webp",
+      imageAlt: "InAmigos Foundation BachpanShala right to education",
+    },
+    {
+      id: "gal-bachpanshala-learning",
+      tag: "BachpanShala",
+      caption: "Children learning together",
+      imageSrc: "/images/bachpanshala-learning.webp",
+      imageAlt: "Children learning at BachpanShala session",
+    },
+    {
+      id: "gal-children-materials",
+      tag: "BachpanShala",
+      caption: "Children with learning materials",
+      imageSrc: "/images/children-learning-materials.webp",
+      imageAlt: "Children with learning materials",
     },
     {
       id: "gal-jeev",
       tag: "Jeev",
-      caption: "TODO: Authentic InAmigos Jeev photo caption",
+      caption: "Jeev animal welfare care",
+      imageSrc: "/images/jeev-animal-welfare.webp",
       imageAlt: "InAmigos Foundation Jeev animal welfare drive",
+    },
+    {
+      id: "gal-udaan",
+      tag: "Udaan",
+      caption: "Udaan empowerment initiative",
+      imageSrc: "/images/hero-slide-udaan.webp",
+      imageAlt: "InAmigos Foundation Udaan initiative",
     },
     {
       id: "gal-prakriti",
       tag: "Prakriti",
-      caption: "TODO: Authentic InAmigos Prakriti photo caption",
-      imageAlt: "InAmigos Foundation Prakriti plantation drive",
+      caption: "Prakriti sapling care drive",
+      imageSrc: "/images/prakriti-sapling-care.webp",
+      imageAlt: "InAmigos Foundation Prakriti sapling care drive",
+    },
+    {
+      id: "gal-community",
+      tag: "Community",
+      caption: "Community engagement",
+      imageSrc: "/images/community-engagement.webp",
+      imageAlt: "InAmigos Foundation community engagement",
+    },
+    {
+      id: "gal-volunteers-story",
+      tag: "Community",
+      caption: "Volunteers sharing support with community members",
+      imageSrc: "/images/foundation-story-volunteers.webp",
+      imageAlt: "Volunteers sharing support with community members",
+    },
+    {
+      id: "gal-volunteer-akash",
+      tag: "Volunteers",
+      caption: "Akash — Volunteer",
+      imageSrc: "/images/volunteer-akash.webp",
+      imageAlt: "Akash, InAmigos Foundation volunteer",
+    },
+    {
+      id: "gal-volunteer-manavi",
+      tag: "Volunteers",
+      caption: "Manavi Jaiswal — Volunteer",
+      imageSrc: "/images/volunteer-manavi-jaiswal.webp",
+      imageAlt: "Manavi Jaiswal, InAmigos Foundation volunteer",
+    },
+    {
+      id: "gal-volunteer-faiz",
+      tag: "Volunteers",
+      caption: "Faiz Khan — Volunteer",
+      imageSrc: "/images/volunteer-faiz-khan.webp",
+      imageAlt: "Faiz Khan, InAmigos Foundation volunteer",
     },
   ] as GalleryItem[],
 
