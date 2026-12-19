@@ -3,6 +3,7 @@ import { Barlow_Condensed, Plus_Jakarta_Sans } from "next/font/google";
 import { LenisProvider } from "@/components/providers/LenisProvider";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { AmbientBackground } from "@/components/ui/AmbientBackground";
 import { siteContent } from "@/lib/content";
 import "./globals.css";
 
@@ -57,8 +58,9 @@ export default function RootLayout({
         className="min-h-screen flex flex-col bg-brand-base text-brand-ink-body antialiased"
       >
         <LenisProvider>
+          <AmbientBackground />
           <Header />
-          <main className="flex-1 w-full overflow-x-clip">{children}</main>
+          <main className="relative z-10 flex-1 w-full overflow-x-clip">{children}</main>
           <Footer />
         </LenisProvider>
       </body>

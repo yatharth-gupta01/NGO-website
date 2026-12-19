@@ -9,7 +9,7 @@ export function CommitmentStrip() {
   return (
     <section
       aria-label={heading}
-      className="relative z-20 -mt-6 md:-mt-12 rounded-t-frame bg-brand-base border-t border-brand-border-subtle shadow-[0_-12px_36px_rgba(11,59,36,0.08)] py-14 md:py-20"
+      className="relative z-20 -mt-6 md:-mt-12 rounded-t-frame bg-brand-base/85 backdrop-blur-[2px] border-t border-brand-border-subtle shadow-[0_-12px_36px_rgba(11,59,36,0.08)] py-14 md:py-20"
     >
       <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
         <Reveal className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">

@@ -89,6 +89,32 @@ body {
   animation-play-state: paused;
 }
 
+@keyframes auroraDriftA {
+  0%, 100% { transform: translate3d(0%, 0%, 0) scale(1); }
+  50% { transform: translate3d(8%, 6%, 0) scale(1.12); }
+}
+
+@keyframes auroraDriftB {
+  0%, 100% { transform: translate3d(0%, 0%, 0) scale(1); }
+  50% { transform: translate3d(-10%, -5%, 0) scale(1.15); }
+}
+
+@keyframes orbRise {
+  0% { transform: translate3d(0, 105vh, 0) scale(0.8); opacity: 0; }
+  15% { opacity: 0.55; }
+  85% { opacity: 0.45; }
+  100% { transform: translate3d(18px, -15vh, 0) scale(1.15); opacity: 0; }
+}
+
+@keyframes waveShift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-4%, 14px, 0); }
+}
+
+.animate-aurora-a { animation: auroraDriftA 16s ease-in-out infinite; will-change: transform; }
+.animate-aurora-b { animation: auroraDriftB 20s ease-in-out infinite; will-change: transform; }
+.animate-wave-shift { animation: waveShift 14s ease-in-out infinite; will-change: transform; }
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

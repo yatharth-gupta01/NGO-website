@@ -22,7 +22,7 @@ export function EventsSection() {
   return (
     <section
       aria-label={eventsSection.label}
-      className="relative py-20 md:py-28 bg-brand-mint-wash/35"
+      className="relative py-20 md:py-28 bg-transparent"
     >
       <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
