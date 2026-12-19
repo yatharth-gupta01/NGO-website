@@ -71,8 +71,10 @@ export function GallerySection() {
             start: "top top",
             end: () => `+=${getDistance() + 180}`,
             pin: true,
-            scrub: 0.6,
+            pinSpacing: true,
+            scrub: 0.4,
             invalidateOnRefresh: true,
+            anticipatePin: 1,
             onUpdate: () => {
               const current = Number(gsap.getProperty(track, "x"));
               if (!Number.isNaN(current)) {
@@ -190,7 +192,7 @@ export function GallerySection() {
     <section
       ref={sectionRef}
       aria-label={gallerySection.label}
-      className="relative py-20 md:py-24 bg-brand-mint-wash/45 overflow-hidden"
+      className="relative z-20 py-16 md:py-24 bg-brand-mint-wash overflow-hidden"
     >
       <div className="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">

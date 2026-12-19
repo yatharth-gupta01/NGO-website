@@ -82,7 +82,7 @@ export function Header() {
           <div
             className={`flex items-center justify-between px-4 sm:px-6 py-3 transition-all duration-base ease-out-expo ${
               scrolled
-                ? "rounded-nav bg-white/95 backdrop-blur-md shadow-nav border border-brand-border-subtle"
+                ? "rounded-nav bg-white sm:bg-white/95 sm:backdrop-blur-md shadow-nav border border-brand-border-subtle"
                 : "rounded-nav bg-transparent border border-transparent"
             }`}
           >

@@ -13,8 +13,14 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    if (prefersReducedMotion) {
-      return;
+    const isMobile = window.innerWidth < 768;
+
+    // On mobile, native touch scroll is far smoother & avoids lag with ScrollTrigger pins
+    if (prefersReducedMotion || isMobile) {
+      const refreshTimer = window.setTimeout(() => {
+        ScrollTrigger.refresh();
+      }, 250);
+      return () => window.clearTimeout(refreshTimer);
     }
 
     const lenis = new Lenis({
