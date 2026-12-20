@@ -27,10 +27,10 @@ const floatingIcons = [
 ];
 
 const floatingStats = [
-  { value: "50K+", label: "Meals & Clothes", pos: "top-[28%] left-6 lg:left-12", tilt: "-rotate-3" },
-  { value: "30K+", label: "Interns Trained", pos: "top-[28%] right-6 lg:right-12", tilt: "rotate-3" },
-  { value: "20K+", label: "Saplings Planted", pos: "bottom-[16%] left-8 lg:left-16", tilt: "rotate-2" },
-  { value: "900+", label: "Women Empowered", pos: "bottom-[16%] right-8 lg:right-16", tilt: "-rotate-2" },
+  { value: "50K+", label: "Meals & Clothes" },
+  { value: "30K+", label: "Interns Trained" },
+  { value: "20K+", label: "Saplings Planted" },
+  { value: "900+", label: "Women Empowered" },
 ];
 
 export function Hero() {
@@ -180,7 +180,7 @@ export function Hero() {
         }
         touchStartX.current = null;
       }}
-      className="relative z-10 min-h-[92vh] md:min-h-screen flex flex-col items-center justify-center overflow-hidden bg-[#ECFDF5] pt-28 pb-20"
+      className="relative z-10 min-h-[92vh] md:min-h-screen flex flex-col items-center justify-between overflow-hidden bg-[#ECFDF5] pt-24 pb-8"
     >
       {/* Full-bleed auto-changing slide images behind the text (low opacity) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
@@ -199,7 +199,7 @@ export function Hero() {
                 quality={90}
                 priority={idx === 0}
                 sizes="100vw"
-                className="object-cover object-center"
+                className="object-cover object-top"
               />
             </div>
           ) : null
@@ -243,30 +243,11 @@ export function Hero() {
         ))}
       </div>
 
-      {/* Floating 3D Stat Cards around edges (lg+) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[2]"
-      >
-        {floatingStats.map((stat) => (
-          <div
-            key={stat.label}
-            data-float-chip
-            className={`hidden lg:flex flex-col items-start absolute ${stat.pos} ${stat.tilt} rounded-card border border-brand-border-mint bg-white/92 px-4 py-2.5 shadow-[0_18px_36px_-10px_rgba(11,59,36,0.22)]`}
-          >
-            <span className="font-display text-2xl xl:text-3xl font-extrabold leading-none text-brand-warm">
-              {stat.value}
-            </span>
-            <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-brand-ink-primary">
-              {stat.label}
-            </span>
-          </div>
-        ))}
-      </div>
-
-      <div className="relative z-10 w-full px-5 sm:px-8 lg:px-12 xl:px-16 flex flex-col items-center text-center">
+      {/* Soft content layout filling the entire hero screen cleanly */}
+      <div className="relative z-10 w-full flex-1 flex flex-col justify-between px-5 sm:px-8 lg:px-12 xl:px-16">
+        <div className="flex-1 flex flex-col items-center justify-center text-center py-6">
         {/* Slide Content Stack (cross-fade via opacity) */}
-        <div className="relative w-full max-w-4xl min-h-[260px] sm:min-h-[300px] flex items-center justify-center overflow-hidden">
+        <div className="relative w-full max-w-5xl min-h-[280px] sm:min-h-[320px] flex items-center justify-center overflow-hidden rounded-frame bg-white/45 backdrop-blur-[4px] border border-white/60 shadow-[0_24px_60px_-20px_rgba(11,59,36,0.16)] px-6 py-10 sm:px-12 sm:py-12">
           {slides.map((slide, idx) => {
             const isActive = idx === activeIndex;
             return (
@@ -277,7 +258,7 @@ export function Hero() {
                 className={`w-full transition-opacity duration-base ease-out-expo ${
                   isActive
                     ? "relative opacity-100 z-10"
-                    : "pointer-events-none absolute inset-0 opacity-0 z-0 flex flex-col items-center justify-center"
+                    : "pointer-events-none absolute inset-0 opacity-0 z-0 flex flex-col items-center justify-center px-6 sm:px-12"
                 }`}
               >
                 <span className="inline-flex items-center gap-2 rounded-full border border-brand-border-mint bg-white/95 px-4 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-brand-forest shadow-sm mb-4 sm:mb-5">
@@ -285,7 +266,7 @@ export function Hero() {
                   {slide.label}
                 </span>
 
-                <h1 className="font-display font-extrabold uppercase text-4xl sm:text-6xl md:text-7xl leading-[0.95] tracking-tight text-brand-ink-primary break-words drop-shadow-[0_1px_12px_rgba(255,255,255,0.85)]">
+                <h1 className="font-display font-extrabold uppercase text-4xl sm:text-6xl md:text-7xl lg:text-[5.25rem] leading-[0.94] tracking-tight text-brand-ink-primary break-words">
                   {slide.headlineLines.map((line, lineIdx) => (
                     <span key={lineIdx} className="block overflow-hidden">
                       <span
@@ -327,52 +308,91 @@ export function Hero() {
           })}
         </div>
 
-        {/* Slide Controls: 1/5 counter, Prev/Next, Pause */}
-        <div className="mt-10 flex items-center gap-3 rounded-full border border-brand-border-subtle bg-white/95 px-3 py-1.5 shadow-card backdrop-blur-sm">
-          <button
-            type="button"
-            onClick={goPrev}
-            aria-label={siteContent.hero.controls.previousLabel}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-brand-ink-primary hover:bg-brand-mint-wash transition-colors"
-          >
-            <ChevronLeft className="h-4 w-4" />
-          </button>
+        {/* Slide Tabs + Controls */}
+        <div className="mt-6 flex flex-col items-center gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            {slides.map((slide, idx) => (
+              <button
+                key={slide.id}
+                type="button"
+                onClick={() => setActiveIndex(idx)}
+                className={`rounded-full px-3.5 py-1 text-xs font-semibold transition-all duration-fast ${
+                  idx === activeIndex
+                    ? "bg-[#0B3B24] text-white shadow-sm"
+                    : "border border-white/80 bg-white/85 text-brand-ink-primary hover:bg-white"
+                }`}
+              >
+                {slide.label.replace(/^Project\s+/i, "")}
+              </button>
+            ))}
+          </div>
 
-          <span
-            aria-live="polite"
-            className="min-w-[2.5rem] text-xs font-semibold tabular-nums text-brand-ink-primary"
-          >
-            {activeIndex + 1}/{slides.length}
-          </span>
+          <div className="flex items-center gap-3 rounded-full border border-brand-border-subtle bg-white/95 px-3 py-1.5 shadow-card backdrop-blur-sm">
+            <button
+              type="button"
+              onClick={goPrev}
+              aria-label={siteContent.hero.controls.previousLabel}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-brand-ink-primary hover:bg-brand-mint-wash transition-colors"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
 
-          <button
-            type="button"
-            onClick={goNext}
-            aria-label={siteContent.hero.controls.nextLabel}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-brand-ink-primary hover:bg-brand-mint-wash transition-colors"
-          >
-            <ChevronRight className="h-4 w-4" />
-          </button>
+            <span
+              aria-live="polite"
+              className="min-w-[2.5rem] text-xs font-semibold tabular-nums text-brand-ink-primary"
+            >
+              {activeIndex + 1}/{slides.length}
+            </span>
 
-          <span aria-hidden="true" className="h-4 w-px bg-brand-border-subtle" />
+            <button
+              type="button"
+              onClick={goNext}
+              aria-label={siteContent.hero.controls.nextLabel}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-brand-ink-primary hover:bg-brand-mint-wash transition-colors"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
 
-          <button
-            type="button"
-            onClick={() => setIsPaused((p) => !p)}
-            aria-label={
-              isPaused
-                ? siteContent.hero.controls.playLabel
-                : siteContent.hero.controls.pauseLabel
-            }
-            aria-pressed={isPaused}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-brand-ink-primary hover:bg-brand-mint-wash transition-colors"
-          >
-            {isPaused ? (
-              <Play className="h-3.5 w-3.5" />
-            ) : (
-              <Pause className="h-3.5 w-3.5" />
-            )}
-          </button>
+            <span aria-hidden="true" className="h-4 w-px bg-brand-border-subtle" />
+
+            <button
+              type="button"
+              onClick={() => setIsPaused((p) => !p)}
+              aria-label={
+                isPaused
+                  ? siteContent.hero.controls.playLabel
+                  : siteContent.hero.controls.pauseLabel
+              }
+              aria-pressed={isPaused}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-brand-ink-primary hover:bg-brand-mint-wash transition-colors"
+            >
+              {isPaused ? (
+                <Play className="h-3.5 w-3.5" />
+              ) : (
+                <Pause className="h-3.5 w-3.5" />
+              )}
+            </button>
+          </div>
+        </div>
+        </div>
+
+        {/* Full-width bottom Impact Stats Bar anchoring the landing screen */}
+        <div className="w-full max-w-6xl mx-auto pt-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 rounded-card border border-white/80 bg-white/88 backdrop-blur-sm p-4 sm:p-5 shadow-[0_18px_40px_-14px_rgba(11,59,36,0.22)]">
+            {floatingStats.map((stat) => (
+              <div
+                key={stat.label}
+                className="flex flex-col items-center justify-center text-center px-2 py-1"
+              >
+                <span className="font-display text-3xl sm:text-4xl font-extrabold leading-none text-brand-warm">
+                  {stat.value}
+                </span>
+                <span className="mt-1 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.08em] text-brand-ink-primary">
+                  {stat.label}
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
