@@ -189,7 +189,7 @@ export function Hero() {
             <div
               key={`bg-${slide.id}`}
               className={`absolute inset-0 transition-opacity duration-slow ease-out-expo ${
-                idx === activeIndex ? "opacity-[0.28]" : "opacity-0"
+                idx === activeIndex ? "opacity-[0.58]" : "opacity-0"
               }`}
             >
               <Image
@@ -204,8 +204,8 @@ export function Hero() {
             </div>
           ) : null
         )}
-        {/* Soft readability veil keeping both photos visible and text crisp */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.68)_0%,rgba(236,253,245,0.52)_55%,rgba(236,253,245,0.78)_100%)]" />
+        {/* Light readability veil keeping photos vivid and text crisp */}
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.42)_0%,rgba(236,253,245,0.22)_58%,rgba(236,253,245,0.45)_100%)]" />
       </div>
 
       {/* Concentric Ripple Circles Behind Headline */}
