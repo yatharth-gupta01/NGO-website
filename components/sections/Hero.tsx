@@ -13,12 +13,9 @@ import {
   Play,
 } from "lucide-react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { Button } from "@/components/ui/Button";
 import { siteContent } from "@/lib/content";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const AUTOPLAY_MS = 5500;
 
@@ -30,10 +27,10 @@ const floatingIcons = [
 ];
 
 const floatingStats = [
-  { value: "50K+", label: "Meals & Clothes", pos: "top-6 -left-3 lg:-left-10", tilt: "-rotate-6" },
-  { value: "30K+", label: "Interns Trained", pos: "top-10 -right-3 lg:-right-10", tilt: "rotate-6" },
-  { value: "20K+", label: "Saplings Planted", pos: "bottom-8 -left-3 lg:-left-8", tilt: "rotate-3" },
-  { value: "900+", label: "Women Empowered", pos: "bottom-12 -right-3 lg:-right-8", tilt: "-rotate-3" },
+  { value: "50K+", label: "Meals & Clothes", pos: "top-[28%] left-6 lg:left-12", tilt: "-rotate-3" },
+  { value: "30K+", label: "Interns Trained", pos: "top-[28%] right-6 lg:right-12", tilt: "rotate-3" },
+  { value: "20K+", label: "Saplings Planted", pos: "bottom-[16%] left-8 lg:left-16", tilt: "rotate-2" },
+  { value: "900+", label: "Women Empowered", pos: "bottom-[16%] right-8 lg:right-16", tilt: "-rotate-2" },
 ];
 
 export function Hero() {
@@ -44,7 +41,6 @@ export function Hero() {
   const [isFocused, setIsFocused] = useState(false);
 
   const sectionRef = useRef<HTMLElement>(null);
-  const mediaFrameRef = useRef<HTMLDivElement>(null);
   const touchStartX = useRef<number | null>(null);
 
   const goNext = useCallback(() => {
@@ -64,7 +60,7 @@ export function Hero() {
     return () => window.clearInterval(timer);
   }, [goNext, isPaused, isHovering, isFocused]);
 
-  // GSAP load + scroll + ripple + floating chip animations
+  // GSAP load + ripple + floating chip animations
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
@@ -88,7 +84,7 @@ export function Hero() {
           );
         });
 
-        // 2. Gentle drift on floating icon chips
+        // 2. Gentle drift on floating chips & stat cards
         const chips = sectionRef.current?.querySelectorAll("[data-float-chip]");
         chips?.forEach((chip, i) => {
           gsap.to(chip, {
@@ -101,33 +97,7 @@ export function Hero() {
         });
       });
 
-      // Pin hero, 3D rotateX flatten & scale photo frame on ALL viewports (snappier on phone)
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        if (!sectionRef.current || !mediaFrameRef.current) return;
-        const isDesktop = window.innerWidth >= 768;
-
-        gsap.fromTo(
-          mediaFrameRef.current,
-          { rotateX: 16, scale: 0.94, yPercent: 0 },
-          {
-            rotateX: 0,
-            scale: 1.0,
-            yPercent: isDesktop ? -2 : -1,
-            ease: "none",
-            transformOrigin: "center top",
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: "top top",
-              end: isDesktop ? "+=70%" : "+=45%",
-              pin: true,
-              scrub: 0.5,
-              anticipatePin: 1,
-            },
-          }
-        );
-      });
-
-      // Desktop pointer parallax on floating icon chips
+      // Desktop pointer parallax on floating chips & stat cards
       mm.add(
         "(min-width: 768px) and (hover: hover) and (prefers-reduced-motion: no-preference)",
         () => {
@@ -185,8 +155,6 @@ export function Hero() {
     { scope: sectionRef, dependencies: [activeIndex] }
   );
 
-  const currentSlide = slides[activeIndex];
-
   return (
     <section
       ref={sectionRef}
@@ -212,69 +180,93 @@ export function Hero() {
         }
         touchStartX.current = null;
       }}
-      className="relative z-10 min-h-[92vh] md:min-h-screen overflow-hidden bg-[radial-gradient(circle_at_15%_15%,rgba(167,243,208,0.55)_0%,transparent_42%),radial-gradient(circle_at_85%_25%,rgba(234,122,46,0.16)_0%,transparent_38%),radial-gradient(circle_at_50%_80%,rgba(52,211,153,0.22)_0%,transparent_50%),linear-gradient(180deg,#ECFDF5_0%,#FFFFFF_55%,#ECFDF5_100%)] pt-28 md:pt-32 pb-16"
+      className="relative z-10 min-h-[92vh] md:min-h-screen flex flex-col items-center justify-center overflow-hidden bg-[#ECFDF5] pt-28 pb-20"
     >
-      {/* Low-opacity full-bleed backdrop of the active hero slide */}
+      {/* Full-bleed auto-changing slide images behind the text (low opacity) */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         {slides.map((slide, idx) =>
           slide.imageSrc ? (
             <div
               key={`bg-${slide.id}`}
               className={`absolute inset-0 transition-opacity duration-slow ease-out-expo ${
-                idx === activeIndex ? "opacity-[0.18]" : "opacity-0"
+                idx === activeIndex ? "opacity-[0.28]" : "opacity-0"
               }`}
             >
               <Image
                 src={slide.imageSrc}
                 alt=""
                 fill
+                quality={90}
+                priority={idx === 0}
                 sizes="100vw"
                 className="object-cover object-center"
               />
             </div>
           ) : null
         )}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#ECFDF5]/65 via-white/35 to-[#ECFDF5]/85" />
+        {/* Soft readability veil keeping both photos visible and text crisp */}
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.68)_0%,rgba(236,253,245,0.52)_55%,rgba(236,253,245,0.78)_100%)]" />
       </div>
 
       {/* Concentric Ripple Circles Behind Headline */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-24 flex items-center justify-center"
+        className="pointer-events-none absolute inset-0 z-[1] flex items-center justify-center"
       >
         <div
           data-hero-ripple
-          className="absolute h-[280px] w-[280px] sm:h-[420px] sm:w-[420px] rounded-full border border-brand-border-mint/70 bg-brand-mint-wash/30"
+          className="absolute h-[280px] w-[280px] sm:h-[420px] sm:w-[420px] rounded-full border border-brand-border-mint/80 bg-white/15"
         />
         <div
           data-hero-ripple
-          className="absolute h-[420px] w-[420px] sm:h-[620px] sm:w-[620px] rounded-full border border-brand-border-mint/50"
+          className="absolute h-[420px] w-[420px] sm:h-[620px] sm:w-[620px] rounded-full border border-brand-border-mint/60"
         />
         <div
           data-hero-ripple
-          className="absolute h-[560px] w-[560px] sm:h-[820px] sm:w-[820px] rounded-full border border-brand-mint-glow/60"
+          className="absolute h-[560px] w-[560px] sm:h-[820px] sm:w-[820px] rounded-full border border-brand-mint-glow/70"
         />
       </div>
 
-      {/* Floating Icon Chips (hidden on narrow phones to prevent crowding; visible from sm+ with gentle drift & desktop mouse parallax) */}
+      {/* Floating Icon Chips (sm+) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none w-full relative"
+        className="pointer-events-none absolute inset-0 z-[2]"
       >
         {floatingIcons.map(({ Icon, label, pos }) => (
           <div
             key={label}
             data-float-chip
-            className={`hidden sm:flex absolute ${pos} z-20 h-11 w-11 items-center justify-center rounded-card border border-brand-border-mint bg-white/90 text-brand-forest shadow-card backdrop-blur-sm`}
+            className={`hidden sm:flex absolute ${pos} h-11 w-11 items-center justify-center rounded-card border border-brand-border-mint bg-white/90 text-brand-forest shadow-card backdrop-blur-sm`}
           >
             <Icon className="h-5 w-5" />
           </div>
         ))}
       </div>
 
+      {/* Floating 3D Stat Cards around edges (lg+) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[2]"
+      >
+        {floatingStats.map((stat) => (
+          <div
+            key={stat.label}
+            data-float-chip
+            className={`hidden lg:flex flex-col items-start absolute ${stat.pos} ${stat.tilt} rounded-card border border-brand-border-mint bg-white/92 px-4 py-2.5 shadow-[0_18px_36px_-10px_rgba(11,59,36,0.22)]`}
+          >
+            <span className="font-display text-2xl xl:text-3xl font-extrabold leading-none text-brand-warm">
+              {stat.value}
+            </span>
+            <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-brand-ink-primary">
+              {stat.label}
+            </span>
+          </div>
+        ))}
+      </div>
+
       <div className="relative z-10 w-full px-5 sm:px-8 lg:px-12 xl:px-16 flex flex-col items-center text-center">
         {/* Slide Content Stack (cross-fade via opacity) */}
-        <div className="relative w-full max-w-4xl min-h-[240px] sm:min-h-[280px] flex items-center justify-center overflow-hidden">
+        <div className="relative w-full max-w-4xl min-h-[260px] sm:min-h-[300px] flex items-center justify-center overflow-hidden">
           {slides.map((slide, idx) => {
             const isActive = idx === activeIndex;
             return (
@@ -288,12 +280,12 @@ export function Hero() {
                     : "pointer-events-none absolute inset-0 opacity-0 z-0 flex flex-col items-center justify-center"
                 }`}
               >
-                <span className="inline-flex items-center gap-2 rounded-full border border-brand-border-mint bg-white/90 px-4 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-brand-forest shadow-sm mb-4 sm:mb-5">
+                <span className="inline-flex items-center gap-2 rounded-full border border-brand-border-mint bg-white/95 px-4 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-brand-forest shadow-sm mb-4 sm:mb-5">
                   <span className="h-1.5 w-1.5 rounded-full bg-brand-warm" />
                   {slide.label}
                 </span>
 
-                <h1 className="font-display font-extrabold uppercase text-4xl sm:text-6xl md:text-7xl leading-[0.95] tracking-tight text-brand-ink-primary break-words">
+                <h1 className="font-display font-extrabold uppercase text-4xl sm:text-6xl md:text-7xl leading-[0.95] tracking-tight text-brand-ink-primary break-words drop-shadow-[0_1px_12px_rgba(255,255,255,0.85)]">
                   {slide.headlineLines.map((line, lineIdx) => (
                     <span key={lineIdx} className="block overflow-hidden">
                       <span
@@ -310,11 +302,11 @@ export function Hero() {
                   ))}
                 </h1>
 
-                <p className="mt-5 mx-auto max-w-2xl text-base sm:text-lg text-brand-ink-body leading-relaxed">
+                <p className="mt-5 mx-auto max-w-2xl text-base sm:text-lg font-medium text-brand-ink-primary/90 leading-relaxed">
                   {slide.subtext}
                 </p>
 
-                <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
+                <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
                   <Button
                     href={slide.exploreHref}
                     variant="secondary"
@@ -336,7 +328,7 @@ export function Hero() {
         </div>
 
         {/* Slide Controls: 1/5 counter, Prev/Next, Pause */}
-        <div className="mt-8 flex items-center gap-3 rounded-full border border-brand-border-subtle bg-white/90 px-3 py-1.5 shadow-card backdrop-blur-sm">
+        <div className="mt-10 flex items-center gap-3 rounded-full border border-brand-border-subtle bg-white/95 px-3 py-1.5 shadow-card backdrop-blur-sm">
           <button
             type="button"
             onClick={goPrev}
@@ -381,66 +373,6 @@ export function Hero() {
               <Pause className="h-3.5 w-3.5" />
             )}
           </button>
-        </div>
-
-        {/* Expanding 3D Hero Photo Frame with orbiting 3D impact cards */}
-        <div
-          style={{ perspective: "1400px" }}
-          className="relative mt-8 w-full max-w-6xl mx-auto"
-        >
-          {/* Floating 3D Orbiting Impact Cards (desktop/tablet) */}
-          {floatingStats.map((stat) => (
-            <div
-              key={stat.label}
-              data-float-chip
-              aria-hidden="true"
-              className={`hidden md:flex flex-col items-start absolute ${stat.pos} ${stat.tilt} z-30 rounded-card border border-brand-border-mint bg-white/95 px-4 py-3 shadow-[0_20px_40px_-12px_rgba(11,59,36,0.22)]`}
-            >
-              <span className="font-display text-2xl lg:text-3xl font-extrabold leading-none text-brand-warm">
-                {stat.value}
-              </span>
-              <span className="mt-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-brand-ink-primary">
-                {stat.label}
-              </span>
-            </div>
-          ))}
-
-          <div
-            ref={mediaFrameRef}
-            style={{ transformStyle: "preserve-3d" }}
-            className="w-full aspect-[16/9] rounded-frame overflow-hidden border border-brand-border-mint bg-brand-sage-tint shadow-[0_30px_70px_-18px_rgba(11,59,36,0.28)] relative will-change-transform"
-          >
-            {slides.map((slide, idx) => (
-              <div
-                key={slide.id}
-                className={`absolute inset-0 transition-opacity duration-slow ease-out-expo ${
-                  idx === activeIndex ? "opacity-100" : "opacity-0 pointer-events-none"
-                }`}
-              >
-                {slide.imageSrc ? (
-                  <Image
-                    src={slide.imageSrc}
-                    alt={slide.imageAlt}
-                    fill
-                    quality={90}
-                    priority={idx === 0}
-                    sizes="(max-width: 1024px) 100vw, 1440px"
-                    className="object-cover object-center"
-                  />
-                ) : (
-                  <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-brand-mint-wash via-brand-sage-tint to-brand-mint-glow/60 p-8 text-center">
-                    <span className="rounded-full border border-brand-border-mint bg-white/80 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-brand-forest">
-                      {slide.label}
-                    </span>
-                    <p className="mt-3 text-sm text-brand-ink-muted max-w-md">
-                      {slide.imageAlt} — authentic photo pending download from{" "}
-                      {currentSlide.exploreHref}
-                    </p>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
         </div>
       </div>
     </section>
